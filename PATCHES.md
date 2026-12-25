@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.3.0** (`main`) · **131 patches** across **11 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.4.0** (`main`) · **153 patches** across **13 apps** · back to [README](README.md)
 
 ---
 
@@ -24,6 +24,27 @@
 | **Enable app debugging** | Adds android:debuggable to the application so a debugger can attach. The app may refuse to run on secure builds, and this is detectable server-side. |
 | **Force dark theme** | Forces the app into night mode regardless of the selected theme. |
 | **Unredact HTTP logs** | Stops adding header names to the HTTP logging redaction set. This exposes tpin, token and Authorization values in logs and is a security risk. |
+
+---
+
+## Foodmandu (com.app.foodmandu)
+
+**Supported versions:** `5.4.2`
+
+| Patch | Details |
+|---|---|
+| **Bypass Foodmandu OkHttp certificate pinning** | Skips OkHttp certificate pin checks so pinned connections are not rejected by the client. Server-side checks are unaffected. |
+| **Disable Foodmandu Facebook IAP tracking** | Disables Facebook in-app purchase lifecycle tracking telemetry. Purchases and server-side billing are unaffected. |
+| **Disable Foodmandu Firebase Analytics collection** | Disables Firebase Analytics collection, automatic screen reporting, and ad ID collection through manifest metadata. |
+| **Disable Foodmandu Firebase Analytics instance ID** | Returns an empty Firebase Analytics instance ID to reduce analytics identifier exposure. |
+| **Disable Foodmandu Firebase Analytics screen reporting** | Skips Firebase Analytics screen reporting calls so screen transitions are not reported to analytics. |
+| **Disable Foodmandu in-app update prompt** | Ignores Play Core in-app update results so forced or suggested update prompts are not shown by the client. |
+| **Hide Foodmandu payment promo banners** | Hides payment promo banner cards by returning zero items from the payment promo banner adapter. |
+| **Hide Foodmandu store promo banners** | Hides store promo banner cards by returning zero items from the promo banner adapter. |
+| **Hide Foodmandu store promo cards** | Hides store promo cards by returning zero items from the store promo adapter. |
+| **Hide Foodmandu store subcategory banners** | Hides store subcategory banner cards by returning zero items from the subcategory banner adapter. |
+| **Remove Foodmandu advertising ID permissions** | Removes Google advertising ID and ad services permissions from the manifest. Ads and telemetry endpoints are unaffected. |
+| **Spoof Foodmandu advertising ID** | Returns a spoofed Google Advertising ID with limit-ad-tracking enabled to reduce ad tracking and attribution fingerprinting. |
 
 ---
 
@@ -231,5 +252,24 @@
 | **Remove ad services permissions** | Removes Google ad services attribution and ad ID permissions from the manifest. |
 | **Remove advertising ID permission** | Removes the Google advertising ID permission from the manifest. |
 | **Spoof advertising ID** | Replaces the Google advertising ID with an empty value and reports limit ad tracking enabled. |
+
+---
+
+## QFX Cinemas (com.exolutus.qfxcinemas)
+
+**Supported versions:** `3.5.41`
+
+| Patch | Details |
+|---|---|
+| **Bypass QFX OkHttp certificate pinning** | Skips OkHttp certificate pin checks so pinned connections are not rejected by the client. Server-side checks are unaffected. |
+| **Disable QFX AppsFlyer ad ID collection** | Skips AppsFlyer advertising ID enrichment so attribution does not read the device advertising identifier. |
+| **Disable QFX Crashlytics collection** | No-ops Firebase Crashlytics collection toggles so runtime calls cannot enable crash reporting. |
+| **Disable QFX Crashlytics reporting** | No-ops Firebase Crashlytics exception and log reporting to suppress crash telemetry. |
+| **Disable QFX Firebase Analytics collection** | Disables Firebase Analytics collection so runtime calls cannot enable analytics tracking. |
+| **Disable QFX Firebase Analytics event logging** | No-ops Firebase Analytics event logging to suppress telemetry events. |
+| **Disable QFX Firebase Remote Config fetch** | Skips Firebase Remote Config activation so remote feature flags keep local defaults. Server-side enforcement is unaffected. |
+| **Disable QFX OneSignal identity tracking** | No-ops OneSignal login and logout calls to reduce cross-session identity linkage. |
+| **Disable QFX advertising ID** | Spoofs the Google Advertising ID and enables limit-ad-tracking to reduce ad tracking and attribution fingerprinting. |
+| **Disable QFX app backup** | Disables Android app backup in the manifest to reduce local data extraction surface. |
 
 ---

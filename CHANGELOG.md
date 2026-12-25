@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.3.0...v1.4.0) (2026-12-25)
+
+### ✨ New Features
+
+* **qfx-cinemas,foodmandu:** add high-tier client-side patches ([57c839a](https://github.com/VoidPanther0/voidpanther-patches/commit/57c839a3a471826ab941acdae661caacbeaba2b8))
+
 ## [1.3.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.2.0...v1.3.0) (2026-12-25)
 
 ### ✨ New Features
