@@ -19,3 +19,4 @@ workspace/
 *.bak
 morphe-signing.key
 node_modules/
+tools/__pycache__
