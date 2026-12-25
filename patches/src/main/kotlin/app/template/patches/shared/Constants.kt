@@ -193,4 +193,23 @@ object Constants {
             AppTarget(version = "4.0.50", minSdk = 24),
         ),
     )
+
+    /*
+     * myWorldLink (WorldLink Communications, Nepal).
+     *
+     * packageName is the APK manifest package. The Google Play listing uses the
+     * same ID: np.com.worldlink.worldlinkapp.
+     *
+     * The APK declares minSdkVersion 28 and targetSdkVersion 36 (apktool.yml,
+     * base manifest). AppTarget only carries minSdk; targetSdk is kept in recon.
+     * Distributed as an XAPK split set (base + arm64-v8a/armeabi-v7a + dpi/locales).
+     */
+    val COMPATIBILITY_MYWORLDLINK = Compatibility(
+        name = "myWorldLink",
+        packageName = "np.com.worldlink.worldlinkapp",
+        apkFileType = ApkFileType.XAPK,
+        targets = listOf(
+            AppTarget(version = "6.1.5", minSdk = 28),
+        ),
+    )
 }
