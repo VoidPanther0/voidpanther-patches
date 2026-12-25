@@ -17,3 +17,5 @@ Thumbs.db
 .morphe-skill-manifest.json
 workspace/
 *.bak
+morphe-signing.key
+node_modules/
