@@ -17,7 +17,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.1.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v1.1.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**110 patches** across **9 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**118 patches** across **10 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -27,9 +27,10 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | 4 | [**IME Pay**](PATCHES.md#ime-pay-comswifttechnologyimepay) | 3 | `3.3.4` | [`com.swifttechnology.imepay`](https://play.google.com/store/apps/details?id=com.swifttechnology.imepay) |
 | 5 | [**Khalti**](PATCHES.md#khalti-comkhalti) | 7 | `3.48.01` | [`com.khalti`](https://play.google.com/store/apps/details?id=com.khalti) |
 | 6 | [**MeroShare**](PATCHES.md#meroshare-commeroshareapp) | 23 | `2.0.5` | [`com.meroshare.app`](https://play.google.com/store/apps/details?id=com.meroshare.app) |
-| 7 | [**Nagarik App**](PATCHES.md#nagarik-app-comyajtechnagarikapp) | 10 | `2.0.112` | [`com.yajtech.nagarikapp`](https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp) |
-| 8 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 13 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
-| 9 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 14 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
+| 7 | [**myWorldLink**](PATCHES.md#myworldlink-npcomworldlinkworldlinkapp) | 8 | `6.1.5` | [`np.com.worldlink.worldlinkapp`](https://play.google.com/store/apps/details?id=np.com.worldlink.worldlinkapp) |
+| 8 | [**Nagarik App**](PATCHES.md#nagarik-app-comyajtechnagarikapp) | 10 | `2.0.112` | [`com.yajtech.nagarikapp`](https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp) |
+| 9 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 13 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
+| 10 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 14 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

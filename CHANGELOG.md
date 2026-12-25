@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.1.0...v1.2.0) (2026-12-25)
+
+### ✨ New Features
+
+* **myworldlink:** add high-tier client-side patches (v1.2.0) ([df85a5c](https://github.com/VoidPanther0/voidpanther-patches/commit/df85a5c288a8bb7a9175693cf2d0c4d5a6b3cc3c))
+
 ## [1.1.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.0.0...v1.1.0) (2026-12-25)
 
 ### ✨ New Features

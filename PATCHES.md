@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.1.0** (`main`) · **110 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.2.0** (`main`) · **118 patches** across **10 apps** · back to [README](README.md)
 
 ---
 
@@ -128,6 +128,23 @@
 | **Disable allow backup** | Disables Android app backup so app data is not included in device backups. |
 | **Enable app debugging** | Sets android:debuggable so a debugger can attach to the app. |
 | **Skip splash delay** | Removes the splash screen delay so the app navigates to login immediately. |
+
+---
+
+## myWorldLink (np.com.worldlink.worldlinkapp)
+
+**Supported versions:** `6.1.5`
+
+| Patch | Details |
+|---|---|
+| **Bypass certificate pinning** | Disables the OkHttp certificate pinning check to allow local network inspection. Server-side checks are unaffected. |
+| **Disable Firebase Analytics collection** | Disables Firebase Analytics collection by overriding existing manifest metadata. |
+| **Disable Firebase Analytics runtime events** | No-ops Firebase Analytics collection and logEvent calls at runtime. |
+| **Disable Firebase Remote Config fetch** | Treats cached Firebase Remote Config values as valid to prevent client-side remote fetches. |
+| **Disable Smart WiFi action receiver** | No-ops the Smart WiFi action receiver to prevent automatic local WiFi actions. |
+| **Disable app notification receivers** | No-ops the app FCM display interceptor and notification handler receivers to suppress local notification side effects. |
+| **Override Firebase Remote Config values** | Forces Firebase Remote Config boolean, long, and double getters to return safe defaults locally. |
+| **Spoof advertising ID** | Replaces the Google advertising ID with an empty value and reports limit ad tracking as enabled. |
 
 ---
 
