@@ -1,0 +1,46 @@
+﻿# VoidPanther0 Patches
+
+Custom Android patches built for Morphe.
+
+## ❓ About
+
+Patches for apps I like and use.
+
+### How to use these patches
+
+Click the button below, or manually add this repo url to Morphe Manager: https://github.com/VoidPanther0/voidpanther-patches
+
+<a href="https://morphe.software/add-source?github=VoidPanther0/voidpanther-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
+## 🩹 Patches list
+
+<!-- PATCHES_START -->
+> **[v1.0.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**60 patches** across **9 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+| # | App | Patches | Version | Package |
+|---|---|---|---|---|
+| 1 | [**eSewa**](PATCHES.md#esewa-comf1softesewa) | 14 | `4.9.1.5` | [`com.f1soft.esewa`](https://play.google.com/store/apps/details?id=com.f1soft.esewa) |
+| 2 | [**Hamro Nepali Keyboard**](PATCHES.md#hamro-nepali-keyboard-comhamrokeyboard) | 4 | `5.4.4` | [`com.hamrokeyboard`](https://play.google.com/store/apps/details?id=com.hamrokeyboard) |
+| 3 | [**Hamro Patro**](PATCHES.md#hamro-patro-comhamropatro) | 12 | `10.7.34` | [`com.hamropatro`](https://play.google.com/store/apps/details?id=com.hamropatro) |
+| 4 | [**IME Pay**](PATCHES.md#ime-pay-comswifttechnologyimepay) | 3 | `3.3.4` | [`com.swifttechnology.imepay`](https://play.google.com/store/apps/details?id=com.swifttechnology.imepay) |
+| 5 | [**Khalti**](PATCHES.md#khalti-comkhalti) | 7 | `3.48.01` | [`com.khalti`](https://play.google.com/store/apps/details?id=com.khalti) |
+| 6 | [**MeroShare**](PATCHES.md#meroshare-commeroshareapp) | 4 | `2.0.5` | [`com.meroshare.app`](https://play.google.com/store/apps/details?id=com.meroshare.app) |
+| 7 | [**Nagarik App**](PATCHES.md#nagarik-app-comyajtechnagarikapp) | 10 | `2.0.112` | [`com.yajtech.nagarikapp`](https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp) |
+| 8 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 4 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
+| 9 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 2 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
+<!-- PATCHES_END -->
+
+### 🛠️ Building locally
+
+- Run `./gradlew buildAndroid`
+- The built patches .mpp file is found in `patches/build/libs/patches-*.mpp`
+- Patch the mpp file using [Morphe-Desktop](https://github.com/MorpheApp/morphe-desktop)
+  like any other patch bundle.
+
+See the [Morphe documentation](https://github.com/MorpheApp/morphe-documentation) for more information.
+
+## 📜 License
+
+VoidPanther0 Patches are licensed under the [GNU General Public License v3.0](LICENSE)
