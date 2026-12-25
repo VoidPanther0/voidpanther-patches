@@ -212,4 +212,23 @@ object Constants {
             AppTarget(version = "6.1.5", minSdk = 28),
         ),
     )
+
+    /*
+     * Hamrobazar (hamrobazar.com, Nepal).
+     *
+     * packageName is the APK manifest package. The Google Play listing uses the
+     * same ID: com.hamrobazar.android.
+     *
+     * The APK declares minSdkVersion 29 and targetSdkVersion 37 (apktool.yml,
+     * base manifest). AppTarget only carries minSdk; targetSdk is kept in recon.
+     * Distributed as an XAPK split set (base + locales + density + armeabi_v7a).
+     */
+    val COMPATIBILITY_HAMROBAZAR = Compatibility(
+        name = "Hamrobazar",
+        packageName = "com.hamrobazar.android",
+        apkFileType = ApkFileType.XAPK,
+        targets = listOf(
+            AppTarget(version = "5.0.14", minSdk = 29),
+        ),
+    )
 }
