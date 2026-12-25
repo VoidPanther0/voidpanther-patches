@@ -56,7 +56,8 @@
           "gradle.properties",
           "patches-list.json",
           "README.md",
-          "PATCHES.md"
+          "PATCHES.md",
+          "UPCOMING_PATCHES.md"
         ],
         "message": "chore: Release v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
       }

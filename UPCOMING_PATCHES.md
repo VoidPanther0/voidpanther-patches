@@ -5,7 +5,7 @@ This roadmap tracks upcoming Morphe patches for Android apps worldwide. It start
 ## Summary
 
 - **Total Apps Tracked**: 100
-- **Currently Patched**: 9 / 100
+- **Currently Patched**: 13 / 100
 - **Last Updated**: 2026-12-25
 - **Developer / App Removal Contact**: sachinsap20@gmail.com
 
@@ -23,10 +23,10 @@ This roadmap tracks upcoming Morphe patches for Android apps worldwide. It start
 | 8 | connectIPS | com.infodev.nchl_android | - | APK NOT FOUND | - | 2026-12-24 |
 | 9 | MeroShare | com.meroshare.app | 2.0.5 | Yes | 1.2.0 | 2026-12-25 |
 | 10 | IME Pay | com.swifttechnology.imepay | 3.3.4 | Yes | 1.2.0 | 2026-12-25 |
-| 11 | myWorldLink | np.com.worldlink.worldlinkapp | 6.1.4 | No | - | 2026-12-24 |
-| 12 | Foodmandu | com.app.foodmandu | 5.4.2 | No | - | 2026-12-24 |
-| 13 | Hamrobazar | com.hamrobazar.android | 5.0.13 | No | - | 2026-12-24 |
-| 14 | QFX Cinemas | com.exolutus.qfxcinemas | 3.5.41 | APK NOT FOUND | - | 2026-12-24 |
+| 11 | myWorldLink | np.com.worldlink.worldlinkapp | 6.1.5 | Yes | 1.2.0 | 2026-12-25 |
+| 12 | Foodmandu | com.app.foodmandu | 5.4.2 | Yes | 1.2.0 | 2026-12-25 |
+| 13 | Hamrobazar | com.hamrobazar.android | 5.0.14 | Yes | 1.2.0 | 2026-12-25 |
+| 14 | QFX Cinemas | com.exolutus.qfxcinemas | 3.5.41 | Yes | 1.2.0 | 2026-12-25 |
 | 15 | PrabhuPAY | com.prabhutech.prabhupay | 2.13.4-wallet | No | - | 2026-12-24 |
 | 16 | Vianet | com.app.vianet | - | No | - | 2026-12-24 |
 | 17 | Namaste Pay | app.namasteypay.consumer | - | No | - | 2026-12-24 |

@@ -231,4 +231,45 @@ object Constants {
             AppTarget(version = "5.0.14", minSdk = 29),
         ),
     )
+
+
+
+    /*
+     * QFX Cinemas (QFX Cinemas / Exolutus, Nepal).
+     *
+     * packageName is the APK manifest package. The Google Play listing uses the
+     * same ID: com.exolutus.qfxcinemas.
+     *
+     * The APK declares minSdkVersion 24 and targetSdkVersion 36 (recon.json,
+     * XAPK manifest). AppTarget only carries minSdk; targetSdk is kept in recon.
+     * Distributed as an XAPK split set (base + armeabi-v7a + locales + mdpi).
+     */
+    val COMPATIBILITY_QFX_CINEMAS = Compatibility(
+        name = "QFX Cinemas",
+        packageName = "com.exolutus.qfxcinemas",
+        apkFileType = ApkFileType.XAPK,
+        targets = listOf(
+            AppTarget(version = "3.5.41", minSdk = 24),
+        ),
+    )
+
+
+    /*
+     * Foodmandu (Foodmandu Pvt. Ltd., Nepal).
+     *
+     * packageName is the APK manifest package. The Google Play listing uses the
+     * same ID: com.app.foodmandu (assumed same as package; not separately verified).
+     *
+     * The APK declares minSdkVersion 28 and targetSdkVersion 36 (apktool.yml,
+     * AndroidManifest.xml). AppTarget only carries minSdk; targetSdk is kept in recon.
+     * Distributed as a standalone multi-ABI APK.
+     */
+    val COMPATIBILITY_FOODMANDU = Compatibility(
+        name = "Foodmandu",
+        packageName = "com.app.foodmandu",
+        apkFileType = ApkFileType.APK,
+        targets = listOf(
+            AppTarget(version = "5.4.2", minSdk = 28),
+        ),
+    )
 }
