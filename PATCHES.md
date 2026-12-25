@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.0.0** (`main`) · **60 patches** across **9 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.1.0** (`main`) · **110 patches** across **9 apps** · back to [README](README.md)
 
 ---
 
@@ -33,10 +33,20 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Facebook SDK analytics collection** | Disables Facebook SDK auto-initialization, automatic app event logging, and advertiser ID collection through manifest metadata. |
+| **Disable Firebase Messaging auto-initialization** | Disables Firebase Cloud Messaging automatic initialization through manifest metadata. |
+| **Disable Google Analytics SSAID collection** | Disables Google Analytics SSAID collection through manifest metadata. |
+| **Disable Google Analytics advertising ID collection** | Disables Google Analytics advertising ID collection through manifest metadata. |
 | **Disable Hamro Keyboard AppMeasurement components** | Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded. |
 | **Disable Hamro Keyboard Crashlytics collection** | Disables Crashlytics collection through manifest metadata; crash reporting stops. |
 | **Disable Hamro Keyboard Firebase Analytics collection** | Disables Firebase Analytics collection and automatic screen reporting through manifest metadata. |
 | **Disable MiniApp browser banner ads** | Forces the MiniAppBrowser banner-ad disable flag to true so the ad container stays hidden. Server-side subscription state is unaffected. |
+| **Enable Android backup** | Enables Android app backup by setting allowBackup to true in the manifest. |
+| **Unlock premium e-cards** | Unlocks premium e-card packs by forcing the premium flag check to return true. |
+| **Unlock premium keyboard backgrounds** | Unlocks premium keyboard background images by forcing the premium flag check to return true. |
+| **Unlock premium keyboard themes** | Unlocks premium keyboard themes by forcing the theme premium flag check to return true. |
+| **Unlock premium message templates** | Unlocks premium message templates by forcing the premium flag check to return true. |
+| **Unlock premium sticker packs** | Unlocks premium sticker packs by forcing sticker premium checks to return true. |
 
 ---
 
@@ -95,10 +105,29 @@
 
 | Patch | Details |
 |---|---|
+| **Allow cleartext traffic** | Sets android:usesCleartextTraffic to true so the app can make non-HTTPS connections. |
+| **Bypass WebView SSL errors** | Accepts WebView SSL errors in AdvancedWebView so certificate errors do not block page loads. |
 | **Bypass certificate pinning** | Disables the client-side OkHttp certificate pinning check. Server-side checks are unaffected. |
+| **Disable Crashlytics logging** | Disables Firebase Crashlytics runtime log and exception reporting calls. |
+| **Disable Firebase Analytics events** | Disables Firebase Analytics event and user-property logging at runtime. |
+| **Disable Firebase Analytics runtime collection** | Ignores runtime requests to enable Firebase Analytics collection. |
+| **Disable Firebase init provider** | Disables FirebaseInitProvider so Firebase services do not auto-initialize at app startup. |
 | **Disable MeroShare AppMeasurement components** | Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded. |
 | **Disable MeroShare Crashlytics collection** | Disables Crashlytics collection through manifest metadata; crash reporting stops. |
 | **Disable MeroShare Firebase Analytics collection** | Disables Firebase Analytics collection and automatic screen reporting through manifest metadata. |
+| **Disable OneSignal** | Disables OneSignal SDK initialization so push registration and OneSignal network calls are not started. |
+| **Disable OneSignal FCM components** | Disables OneSignal FCM receiver and services so push message entry points are not active. |
+| **Disable OneSignal HMS service** | Disables the OneSignal HMS message service so Huawei push entry points are not active. |
+| **Disable OneSignal boot receivers** | Disables OneSignal boot and upgrade receivers so the SDK does not restart on device boot or app upgrade. |
+| **Disable OneSignal in-app messages** | Disables local OneSignal in-app message prompt display. |
+| **Disable OneSignal notification dismiss receiver** | Disables the OneSignal notification dismiss receiver so dismiss callbacks are not processed. |
+| **Disable OneSignal notification open components** | Disables OneSignal notification-open activities and receivers so notification taps do not route through OneSignal. |
+| **Disable OneSignal sync services** | Disables OneSignal background sync services used for delayed registration and state sync. |
+| **Disable WorkManager diagnostics receiver** | Disables the exported WorkManager diagnostics receiver used for debug dumps. |
+| **Disable advertising ID** | Hides the Google advertising ID by returning an empty ID and reporting limit ad tracking as enabled. |
+| **Disable allow backup** | Disables Android app backup so app data is not included in device backups. |
+| **Enable app debugging** | Sets android:debuggable so a debugger can attach to the app. |
+| **Skip splash delay** | Removes the splash screen delay so the app navigates to login immediately. |
 
 ---
 
@@ -129,8 +158,17 @@
 |---|---|
 | **Bypass Ncell certificate pinning** | Skips installation of the OkHttp certificate pinner built from the React Native pin config. Server-side checks are unaffected. |
 | **Disable Ncell AppMeasurement components** | Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded. |
+| **Disable Ncell Crashlytics collection** | Disables Firebase Crashlytics collection by overriding the existing manifest metadata. |
+| **Disable Ncell Crashlytics reporting** | No-ops Firebase Crashlytics exception and log reporting calls. |
+| **Disable Ncell Crashlytics runtime collection** | No-ops Firebase Crashlytics collection toggles so runtime calls cannot re-enable crash reporting. |
 | **Disable Ncell Firebase Analytics collection** | Disables Firebase Analytics collection and automatic screen reporting by overriding the existing manifest metadata. |
 | **Disable Ncell Firebase Performance collection** | Disables Firebase Performance monitoring collection by overriding the existing manifest metadata. |
+| **Disable Ncell Microsoft Clarity** | Prevents Microsoft Clarity session replay from initializing. |
+| **Disable Ncell SSAID collection** | Disables Google Analytics SSAID collection by overriding the existing manifest metadata. |
+| **Disable Ncell WebView debugging** | Prevents React Native WebView from enabling WebContents debugging. |
+| **Disable Ncell advertising ID collection** | Disables Google Analytics advertising ID collection by overriding the existing manifest metadata. |
+| **Disable Ncell app backup** | Forces android:allowBackup to false on the application manifest. |
+| **Disable Ncell debuggable flag** | Forces android:debuggable to false on the application manifest. |
 
 ---
 
@@ -140,7 +178,19 @@
 
 | Patch | Details |
 |---|---|
+| **Disable Firebase Analytics collection at runtime** | Forces Firebase Analytics collection to remain disabled at runtime. |
+| **Disable Firebase Messaging auto init** | Disables Firebase Messaging automatic initialization through manifest metadata. |
+| **Disable Firebase Messaging auto init at runtime** | Forces Firebase Messaging automatic initialization to remain disabled at runtime. |
+| **Disable Google Analytics SSAID collection** | Disables Google Analytics SSAID collection through manifest metadata. |
+| **Disable Google Analytics ad ID collection** | Disables Google Analytics advertising ID collection through manifest metadata. |
+| **Disable Google Analytics ad personalization** | Disables Google Analytics ad personalization signals through manifest metadata. |
 | **Disable Nepal Telecom AppMeasurement components** | Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded. |
 | **Disable Nepal Telecom Firebase Analytics collection** | Disables Firebase Analytics collection and automatic screen reporting through manifest metadata. |
+| **Disable app backup** | Disables Android app backup by setting allowBackup to false in the manifest. |
+| **Enable InAppWebView debugging** | Forces WebView debugging to be enabled for the embedded InAppWebView. |
+| **Ignore InAppWebView SSL errors** | Accepts InAppWebView SSL certificate errors instead of blocking the connection. |
+| **Remove ad services permissions** | Removes Google ad services attribution and ad ID permissions from the manifest. |
+| **Remove advertising ID permission** | Removes the Google advertising ID permission from the manifest. |
+| **Spoof advertising ID** | Replaces the Google advertising ID with an empty value and reports limit ad tracking enabled. |
 
 ---

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "patches": [
     {
       "name": "Add InAppWebView FileProvider",
@@ -49,6 +49,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Allow cleartext traffic",
+      "description": "Sets android:usesCleartextTraffic to true so the app can make non-HTTPS connections.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -130,6 +157,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass WebView SSL errors",
+      "description": "Accepts WebView SSL errors in AdvancedWebView so certificate errors do not block page loads.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -408,6 +462,60 @@
       "options": []
     },
     {
+      "name": "Disable Crashlytics logging",
+      "description": "Disables Firebase Crashlytics runtime log and exception reporting calls.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Facebook SDK analytics collection",
+      "description": "Disables Facebook SDK auto-initialization, automatic app event logging, and advertiser ID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Facebook SDK auto-init",
       "description": "Turns off automatic Facebook SDK initialization. Facebook login will not work.",
       "default": false,
@@ -489,6 +597,33 @@
       "options": []
     },
     {
+      "name": "Disable Firebase Analytics collection at runtime",
+      "description": "Forces Firebase Analytics collection to remain disabled at runtime.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Firebase Analytics collection metadata",
       "description": "Adds firebase_analytics_collection_enabled=false to the manifest so the Analytics SDK does not collect at startup. This is separate from the event-logging patch.",
       "default": false,
@@ -543,6 +678,60 @@
       "options": []
     },
     {
+      "name": "Disable Firebase Analytics events",
+      "description": "Disables Firebase Analytics event and user-property logging at runtime.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Firebase Analytics runtime collection",
+      "description": "Ignores runtime requests to enable Firebase Analytics collection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Firebase Analytics tracker events",
       "description": "Drops events sent through the Firebase Analytics tracker.",
       "default": false,
@@ -562,6 +751,249 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Firebase Messaging auto init",
+      "description": "Disables Firebase Messaging automatic initialization through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Firebase Messaging auto init at runtime",
+      "description": "Forces Firebase Messaging automatic initialization to remain disabled at runtime.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Firebase Messaging auto-initialization",
+      "description": "Disables Firebase Cloud Messaging automatic initialization through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Firebase init provider",
+      "description": "Disables FirebaseInitProvider so Firebase services do not auto-initialize at app startup.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Analytics SSAID collection",
+      "description": "Disables Google Analytics SSAID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Analytics SSAID collection",
+      "description": "Disables Google Analytics SSAID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Analytics ad ID collection",
+      "description": "Disables Google Analytics advertising ID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Analytics ad personalization",
+      "description": "Disables Google Analytics ad personalization signals through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Google Analytics advertising ID collection",
+      "description": "Disables Google Analytics advertising ID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -867,6 +1299,87 @@
       "options": []
     },
     {
+      "name": "Disable Ncell Crashlytics collection",
+      "description": "Disables Firebase Crashlytics collection by overriding the existing manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell Crashlytics reporting",
+      "description": "No-ops Firebase Crashlytics exception and log reporting calls.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell Crashlytics runtime collection",
+      "description": "No-ops Firebase Crashlytics collection toggles so runtime calls cannot re-enable crash reporting.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable Ncell Firebase Analytics collection",
       "description": "Disables Firebase Analytics collection and automatic screen reporting by overriding the existing manifest metadata.",
       "default": false,
@@ -896,6 +1409,168 @@
     {
       "name": "Disable Ncell Firebase Performance collection",
       "description": "Disables Firebase Performance monitoring collection by overriding the existing manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell Microsoft Clarity",
+      "description": "Prevents Microsoft Clarity session replay from initializing.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell SSAID collection",
+      "description": "Disables Google Analytics SSAID collection by overriding the existing manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell WebView debugging",
+      "description": "Prevents React Native WebView from enabling WebContents debugging.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell advertising ID collection",
+      "description": "Disables Google Analytics advertising ID collection by overriding the existing manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell app backup",
+      "description": "Forces android:allowBackup to false on the application manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mventus.ncell.activity",
+          "name": "Ncell App",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "8.4.0.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Ncell debuggable flag",
+      "description": "Forces android:debuggable to false on the application manifest.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -967,6 +1642,222 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal",
+      "description": "Disables OneSignal SDK initialization so push registration and OneSignal network calls are not started.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal FCM components",
+      "description": "Disables OneSignal FCM receiver and services so push message entry points are not active.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal HMS service",
+      "description": "Disables the OneSignal HMS message service so Huawei push entry points are not active.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal boot receivers",
+      "description": "Disables OneSignal boot and upgrade receivers so the SDK does not restart on device boot or app upgrade.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal in-app messages",
+      "description": "Disables local OneSignal in-app message prompt display.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal notification dismiss receiver",
+      "description": "Disables the OneSignal notification dismiss receiver so dismiss callbacks are not processed.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal notification open components",
+      "description": "Disables OneSignal notification-open activities and receivers so notification taps do not route through OneSignal.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable OneSignal sync services",
+      "description": "Disables OneSignal background sync services used for delayed registration and state sync.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -1083,6 +1974,33 @@
       "options": []
     },
     {
+      "name": "Disable WorkManager diagnostics receiver",
+      "description": "Disables the exported WorkManager diagnostics receiver used for debug dumps.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable ads",
       "description": "Blocks creatives returned by Hamro Patro's own ad fulfilment client, so Hamro-hosted banners, native and interstitial ads have nothing to render. Ad SDKs bundled in the app may still show their own ads.",
       "default": false,
@@ -1102,6 +2020,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable advertising ID",
+      "description": "Hides the Google advertising ID by returning an empty ID and reporting limit ad tracking as enabled.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -1156,6 +2101,60 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable allow backup",
+      "description": "Disables Android app backup so app data is not included in device backups.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable app backup",
+      "description": "Disables Android app backup by setting allowBackup to false in the manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
               "description": null
             }
           ]
@@ -1299,6 +2298,33 @@
       "options": []
     },
     {
+      "name": "Enable Android backup",
+      "description": "Enables Android app backup by setting allowBackup to true in the manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Enable Chucker network inspector",
       "description": "Forces the Chucker network inspector on, so requests and responses can be inspected in the app.",
       "default": false,
@@ -1326,6 +2352,33 @@
       "options": []
     },
     {
+      "name": "Enable InAppWebView debugging",
+      "description": "Forces WebView debugging to be enabled for the embedded InAppWebView.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Enable app debugging",
       "description": "Adds android:debuggable to the application so a debugger can attach. The app may refuse to run on secure builds, and this is detectable server-side.",
       "default": false,
@@ -1345,6 +2398,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Enable app debugging",
+      "description": "Sets android:debuggable so a debugger can attach to the app.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -1461,6 +2541,33 @@
       "options": []
     },
     {
+      "name": "Ignore InAppWebView SSL errors",
+      "description": "Accepts InAppWebView SSL certificate errors instead of blocking the connection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ignore mock location flag",
       "description": "Reports locations as not coming from a mock provider. This changes only the flag the app reads; the location request itself is untouched.",
       "default": false,
@@ -1515,6 +2622,60 @@
       "options": []
     },
     {
+      "name": "Remove ad services permissions",
+      "description": "Removes Google ad services attribution and ad ID permissions from the manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove advertising ID permission",
+      "description": "Removes the Google advertising ID permission from the manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Skip onboarding",
       "description": "Treats onboarding as already completed, so the onboarding activity finishes instead of showing its screens.",
       "default": false,
@@ -1531,6 +2692,60 @@
           "targets": [
             {
               "version": "10.7.34",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Skip splash delay",
+      "description": "Removes the splash screen delay so the app navigates to login immediately.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.meroshare.app",
+          "name": "MeroShare",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.0.5",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof advertising ID",
+      "description": "Replaces the Google advertising ID with an empty value and reports limit ad tracking enabled.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "shirantech.android.nepaltelecom",
+          "name": "Nepal Telecom",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "4.0.50",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
@@ -1588,6 +2803,141 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium e-cards",
+      "description": "Unlocks premium e-card packs by forcing the premium flag check to return true.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium keyboard backgrounds",
+      "description": "Unlocks premium keyboard background images by forcing the premium flag check to return true.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium keyboard themes",
+      "description": "Unlocks premium keyboard themes by forcing the theme premium flag check to return true.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium message templates",
+      "description": "Unlocks premium message templates by forcing the premium flag check to return true.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock premium sticker packs",
+      "description": "Unlocks premium sticker packs by forcing sticker premium checks to return true.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrokeyboard",
+          "name": "Hamro Nepali Keyboard",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.4.4",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 21,
               "description": null
             }
           ]
