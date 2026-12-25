@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-25T12:06:16",
-  "description": "## [1.1.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.0.0...v1.1.0) (2026-12-25)\n\n### ✨ New Features\n\n* add 8+ patches for hamrokeyboard, ncell, meroshare, nepaltelecom ([2e6a01c](https://github.com/VoidPanther0/voidpanther-patches/commit/2e6a01cf0bcaf8bc34c0e739391d3a842b9bc85a))",
-  "download_url": "https://github.com/VoidPanther0/voidpanther-patches/releases/download/v1.1.0/patches-1.1.0.mpp",
+  "created_at": "2026-12-25T13:26:28",
+  "description": "## [1.2.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.1.0...v1.2.0) (2026-12-25)\n\n### ✨ New Features\n\n* **myworldlink:** add high-tier client-side patches (v1.2.0) ([df85a5c](https://github.com/VoidPanther0/voidpanther-patches/commit/df85a5c288a8bb7a9175693cf2d0c4d5a6b3cc3c))",
+  "download_url": "https://github.com/VoidPanther0/voidpanther-patches/releases/download/v1.2.0/patches-1.2.0.mpp",
   "signature_download_url": "",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "public_key": "8X/Rk6ZRB7gHvSIE6waYQTZE38thxWHC8WKU/fGcpJc="
 }
