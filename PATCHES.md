@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.2.0** (`main`) · **118 patches** across **10 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.3.0** (`main`) · **131 patches** across **11 apps** · back to [README](README.md)
 
 ---
 
@@ -68,6 +68,28 @@
 | **Skip onboarding** | Treats onboarding as already completed, so the onboarding activity finishes instead of showing its screens. |
 | **Unexport live activity** | Sets LiveActivitySingle exported to false. It has no intent filter, so same-app explicit intents still reach it. |
 | **Unexport splash activity** | Sets SplashActivity exported to false. It has no intent filter, so same-app explicit intents still reach it. |
+
+---
+
+## Hamrobazar (com.hamrobazar.android)
+
+**Supported versions:** `5.0.14`
+
+| Patch | Details |
+|---|---|
+| **Bypass Hamrobazar certificate chain checks** | Returns the original certificate chain from the app trust-manager wrapper so strict client-side chain checks do not reject connections. Server-side checks are unaffected. |
+| **Disable Hamrobazar AppMeasurement components** | Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded. |
+| **Disable Hamrobazar Crashlytics collection** | Disables Crashlytics collection through manifest metadata; crash reporting stops. |
+| **Disable Hamrobazar Crashlytics registrar** | Returns an empty component list from the Crashlytics registrar so Crashlytics services are not registered. |
+| **Disable Hamrobazar Firebase Analytics collection** | Disables Firebase Analytics collection and automatic screen reporting through manifest metadata. |
+| **Disable Hamrobazar Firebase Analytics screen reporting** | Disables Firebase Analytics screen reporting by returning early from setCurrentScreen. |
+| **Disable Hamrobazar Firebase Remote Config fetch** | Short-circuits Firebase Remote Config network fetch so remote flags fall back to cached or default values. |
+| **Disable Hamrobazar Google Analytics ad ID collection** | Disables Google Analytics advertising ID and SSAID collection through manifest metadata. |
+| **Disable Hamrobazar home ad models** | Forces home banner, in-between, and roadblock ad lists to empty and clears the ad-loading flag in the home state model. |
+| **Hide Hamrobazar roadblock ad screen** | Skips rendering the roadblock ad screen so ad interstitial UI is not shown. |
+| **Remove Hamrobazar advertising ID permissions** | Removes Google advertising ID and ad services permissions from the manifest. Ads and telemetry endpoints are unaffected. |
+| **Spoof Hamrobazar emulator device state** | Forces the client-side emulator flag to false so emulator checks do not trigger UI or telemetry gates. |
+| **Spoof Hamrobazar rooted device state** | Forces the client-side rooted-device flag to false so root checks do not trigger UI or telemetry gates. |
 
 ---
 

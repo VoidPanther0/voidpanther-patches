@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "patches": [
     {
       "name": "Add InAppWebView FileProvider",
@@ -103,6 +103,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 32,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass Hamrobazar certificate chain checks",
+      "description": "Returns the original certificate chain from the app trust-manager wrapper so strict client-side chain checks do not reject connections. Server-side checks are unaffected.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -1183,6 +1210,222 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar AppMeasurement components",
+      "description": "Disables the Google Analytics AppMeasurement receiver and services, so queued events are not uploaded.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Crashlytics collection",
+      "description": "Disables Crashlytics collection through manifest metadata; crash reporting stops.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Crashlytics registrar",
+      "description": "Returns an empty component list from the Crashlytics registrar so Crashlytics services are not registered.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Firebase Analytics collection",
+      "description": "Disables Firebase Analytics collection and automatic screen reporting through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Firebase Analytics screen reporting",
+      "description": "Disables Firebase Analytics screen reporting by returning early from setCurrentScreen.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Firebase Remote Config fetch",
+      "description": "Short-circuits Firebase Remote Config network fetch so remote flags fall back to cached or default values.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar Google Analytics ad ID collection",
+      "description": "Disables Google Analytics advertising ID and SSAID collection through manifest metadata.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Hamrobazar home ad models",
+      "description": "Forces home banner, in-between, and roadblock ad lists to empty and clears the ad-loading flag in the home state model.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]
@@ -2622,6 +2865,33 @@
       "options": []
     },
     {
+      "name": "Hide Hamrobazar roadblock ad screen",
+      "description": "Skips rendering the roadblock ad screen so ad interstitial UI is not shown.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Hide developer options and USB debugging status",
       "description": "Reports developer options and USB debugging as disabled to the safe_device plugin. This only hides the status from the app; the system settings are unchanged.",
       "default": false,
@@ -2784,6 +3054,33 @@
       "options": []
     },
     {
+      "name": "Remove Hamrobazar advertising ID permissions",
+      "description": "Removes Google advertising ID and ad services permissions from the manifest. Ads and telemetry endpoints are unaffected.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Sentry manifest providers",
       "description": "Removes Sentry's manifest providers, disabling app-start performance instrumentation and NDK crash capture.",
       "default": false,
@@ -2911,6 +3208,60 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof Hamrobazar emulator device state",
+      "description": "Forces the client-side emulator flag to false so emulator checks do not trigger UI or telemetry gates.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof Hamrobazar rooted device state",
+      "description": "Forces the client-side rooted-device flag to false so root checks do not trigger UI or telemetry gates.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.hamrobazar.android",
+          "name": "Hamrobazar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "5.0.14",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
               "description": null
             }
           ]

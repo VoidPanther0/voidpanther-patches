@@ -17,20 +17,21 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v1.2.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**118 patches** across **10 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.3.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v1.3.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**131 patches** across **11 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**eSewa**](PATCHES.md#esewa-comf1softesewa) | 14 | `4.9.1.5` | [`com.f1soft.esewa`](https://play.google.com/store/apps/details?id=com.f1soft.esewa) |
 | 2 | [**Hamro Nepali Keyboard**](PATCHES.md#hamro-nepali-keyboard-comhamrokeyboard) | 14 | `5.4.4` | [`com.hamrokeyboard`](https://play.google.com/store/apps/details?id=com.hamrokeyboard) |
 | 3 | [**Hamro Patro**](PATCHES.md#hamro-patro-comhamropatro) | 12 | `10.7.34` | [`com.hamropatro`](https://play.google.com/store/apps/details?id=com.hamropatro) |
-| 4 | [**IME Pay**](PATCHES.md#ime-pay-comswifttechnologyimepay) | 3 | `3.3.4` | [`com.swifttechnology.imepay`](https://play.google.com/store/apps/details?id=com.swifttechnology.imepay) |
-| 5 | [**Khalti**](PATCHES.md#khalti-comkhalti) | 7 | `3.48.01` | [`com.khalti`](https://play.google.com/store/apps/details?id=com.khalti) |
-| 6 | [**MeroShare**](PATCHES.md#meroshare-commeroshareapp) | 23 | `2.0.5` | [`com.meroshare.app`](https://play.google.com/store/apps/details?id=com.meroshare.app) |
-| 7 | [**myWorldLink**](PATCHES.md#myworldlink-npcomworldlinkworldlinkapp) | 8 | `6.1.5` | [`np.com.worldlink.worldlinkapp`](https://play.google.com/store/apps/details?id=np.com.worldlink.worldlinkapp) |
-| 8 | [**Nagarik App**](PATCHES.md#nagarik-app-comyajtechnagarikapp) | 10 | `2.0.112` | [`com.yajtech.nagarikapp`](https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp) |
-| 9 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 13 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
-| 10 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 14 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
+| 4 | [**Hamrobazar**](PATCHES.md#hamrobazar-comhamrobazarandroid) | 13 | `5.0.14` | [`com.hamrobazar.android`](https://play.google.com/store/apps/details?id=com.hamrobazar.android) |
+| 5 | [**IME Pay**](PATCHES.md#ime-pay-comswifttechnologyimepay) | 3 | `3.3.4` | [`com.swifttechnology.imepay`](https://play.google.com/store/apps/details?id=com.swifttechnology.imepay) |
+| 6 | [**Khalti**](PATCHES.md#khalti-comkhalti) | 7 | `3.48.01` | [`com.khalti`](https://play.google.com/store/apps/details?id=com.khalti) |
+| 7 | [**MeroShare**](PATCHES.md#meroshare-commeroshareapp) | 23 | `2.0.5` | [`com.meroshare.app`](https://play.google.com/store/apps/details?id=com.meroshare.app) |
+| 8 | [**myWorldLink**](PATCHES.md#myworldlink-npcomworldlinkworldlinkapp) | 8 | `6.1.5` | [`np.com.worldlink.worldlinkapp`](https://play.google.com/store/apps/details?id=np.com.worldlink.worldlinkapp) |
+| 9 | [**Nagarik App**](PATCHES.md#nagarik-app-comyajtechnagarikapp) | 10 | `2.0.112` | [`com.yajtech.nagarikapp`](https://play.google.com/store/apps/details?id=com.yajtech.nagarikapp) |
+| 10 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 13 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
+| 11 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 14 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally

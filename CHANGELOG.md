@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.2.0...v1.3.0) (2026-12-25)
+
+### ✨ New Features
+
+* **hamrobazar:** add high-tier client-side patches ([febf4a5](https://github.com/VoidPanther0/voidpanther-patches/commit/febf4a5ab15901ddf9e4c8ec61961b14c2c44abf))
+
 ## [1.2.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.1.0...v1.2.0) (2026-12-25)
 
 ### ✨ New Features
