@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.5.0...v1.6.0) (2026-12-27)
+
+### ✨ New Features
+
+* fix patch to unlock highest display refresh rate for Mobile Legends to Fix Build Patch ([ef69e37](https://github.com/VoidPanther0/voidpanther-patches/commit/ef69e37f4dc75a76028605ce5ab5f619340dc117))
+
 ## [1.5.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.4.0...v1.5.0) (2026-12-27)
 
 ### ✨ New Features
