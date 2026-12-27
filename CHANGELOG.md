@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.4.0...v1.5.0) (2026-12-27)
+
+### ✨ New Features
+
+* **mlbb:** add experimental pre-release client-side patches ([b475250](https://github.com/VoidPanther0/voidpanther-patches/commit/b475250d4aeb7f1594920b9ec644eff0938bb4bb))
+
 ## [1.4.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.3.0...v1.4.0) (2026-12-25)
 
 ### ✨ New Features
