@@ -33,7 +33,7 @@ val unlockHighestRefreshRatePatch = patch(
                 const/4 t3, 0x0
                 const/4 t4, 0x0
                 :mlbb_loop
-                if-lt t2, t1, :mlbb_apply
+                if-ge t2, t1, :mlbb_apply
                 aget-object t5, t0, t2
                 if-eqz t5, :mlbb_next
                 invoke-virtual {t5}, Landroid/view/Display${'$'}Mode;->getRefreshRate()F
