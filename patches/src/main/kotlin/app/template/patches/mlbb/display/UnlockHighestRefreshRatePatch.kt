@@ -2,6 +2,8 @@ package app.template.patches.mlbb.display
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.smali.ExternalLabel
+import app.template.patches.mlbb.settings.mlbbPatchSettingsPatch
 import app.template.patches.shared.Constants.COMPATIBILITY_MOBILE_LEGENDS
 
 @Suppress("unused")
@@ -11,11 +13,15 @@ val unlockHighestRefreshRatePatch = patch(
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_MOBILE_LEGENDS)
+    dependsOn(mlbbPatchSettingsPatch)
 
     execute {
         DisplayModeFingerprint.method.addInstructions(
             0,
             """
+                invoke-static { p0 }, Lapp/morphe/extension/mlbb/MlbbPatchSettings;->isRefreshRateEnabled(Landroid/content/Context;)Z
+                move-result t0
+                if-eqz t0, :mlbb_settings_off
                 sget t0, Landroid/os/Build${'$'}VERSION;->SDK_INT:I
                 const/16 t1, 0x1e
                 if-lt t0, t1, :mlbb_go
@@ -57,6 +63,7 @@ val unlockHighestRefreshRatePatch = patch(
                 :mlbb_done
                 return-void
             """,
+            ExternalLabel("mlbb_settings_off", 0),
         )
     }
 }

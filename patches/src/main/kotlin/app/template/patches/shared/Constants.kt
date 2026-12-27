@@ -81,25 +81,6 @@ object Constants {
     )
 
     /*
-     * Aptoide (Aptoide, Portugal).
-     *
-     * packageName is the APK manifest package. Aptoide is distributed outside
-     * Google Play, so no verified Play listing ID exists; the manifest package
-     * (cm.aptoide.pt) is used for compatibility.
-     *
-     * The APK declares minSdkVersion 26 and targetSdkVersion 36 (recon.md).
-     * AppTarget only carries minSdk; targetSdk is kept in the recon notes.
-     */
-    val COMPATIBILITY_APTOIDE = Compatibility(
-        name = "Aptoide",
-        packageName = "cm.aptoide.pt",
-        apkFileType = ApkFileType.APK,
-        targets = listOf(
-            AppTarget(version = "10.0.6", minSdk = 26),
-        ),
-    )
-
-    /*
      * MeroShare (CDSC / Mero Share, Nepal).
      *
      * packageName is the APK manifest package. The Google Play listing uses the

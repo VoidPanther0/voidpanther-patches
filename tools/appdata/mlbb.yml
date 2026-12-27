@@ -58,3 +58,13 @@ fingerprints:
     requireBody: true
     note: >-
       Game Unity plugin in-app update availability check.
+
+  - name: MlbbActivityResumeFingerprint
+    definingClass: "Lcom/moba/unityplugin/MobaGameUnityActivity;"
+    method: onResume
+    returnType: V
+    parameters: []
+    requireBody: true
+    note: >-
+      Game Unity activity resume lifecycle. The settings patch adds the
+      in-game switch button after the super call.

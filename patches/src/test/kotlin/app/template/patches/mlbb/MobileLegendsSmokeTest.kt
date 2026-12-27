@@ -3,6 +3,7 @@ package app.template.patches.mlbb
 import app.template.patches.mlbb.analytics.disableFirebaseAnalyticsCollectionPatch
 import app.template.patches.mlbb.analytics.disableFirebaseAnalyticsLoggingPatch
 import app.template.patches.mlbb.display.unlockHighestRefreshRatePatch
+import app.template.patches.mlbb.settings.mlbbPatchSettingsPatch
 import app.template.patches.mlbb.update.disableInAppUpdatePromptPatch
 import app.template.patches.shared.Constants
 import org.junit.jupiter.api.Test
@@ -26,15 +27,18 @@ class MobileLegendsSmokeTest {
     @Test
     fun `mobile legends patch objects load`(@TempDir tempDir: Path) {
         val patches = listOf(
+            mlbbPatchSettingsPatch,
             unlockHighestRefreshRatePatch,
             disableFirebaseAnalyticsLoggingPatch,
             disableFirebaseAnalyticsCollectionPatch,
             disableInAppUpdatePromptPatch,
         )
 
-        assertEquals(4, patches.size)
+        assertEquals(5, patches.size)
         assertTrue(patches.all { it.name?.isNotBlank() == true })
         assertTrue(patches.all { it.description?.trimEnd()?.endsWith(".") == true })
+        assertEquals(true, patches.first().default)
+        assertTrue(patches.all { it == patches.first() || it.default == false })
         assertTrue(tempDir.resolve("ok").toString().isNotEmpty())
     }
 }

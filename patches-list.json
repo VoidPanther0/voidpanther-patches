@@ -3648,6 +3648,33 @@
       "options": []
     },
     {
+      "name": "In-game patch settings",
+      "description": "Adds an in-game button that opens switches for the client-side patches.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Override Firebase Remote Config values",
       "description": "Forces Firebase Remote Config boolean, long, and double getters to return safe defaults locally.",
       "default": false,
