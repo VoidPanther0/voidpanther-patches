@@ -1,3 +1,9 @@
+## [2.1.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.0.0...v2.1.0) (2026-12-28)
+
+### ✨ New Features
+
+* add patched Mobile Legends APK build and Android platform tools ([634b539](https://github.com/VoidPanther0/voidpanther-patches/commit/634b5395879842d4315610420624016bb1ebbcee))
+
 ## [2.0.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.9.0...v2.0.0) (2026-12-28)
 
 ### ⚠ BREAKING CHANGES
