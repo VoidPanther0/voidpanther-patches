@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.9.0...v1.10.0) (2026-12-28)
+
+### ✨ New Features
+
+* Fix MBBL UI ERROR ([3b1dd5d](https://github.com/VoidPanther0/voidpanther-patches/commit/3b1dd5d5a9b5ab5d372961f56466a14b0de495b4))
+
 ## [1.9.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.8.0...v1.9.0) (2026-12-28)
 
 ### ✨ New Features
