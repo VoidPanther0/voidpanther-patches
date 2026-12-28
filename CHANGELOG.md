@@ -1,3 +1,20 @@
+## [2.0.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.9.0...v2.0.0) (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+* Major release v2.0.0
+* major release 2.0.0
+* release v2.0.0
+* release v2.0.0
+
+### ✨ New Features
+
+* Fix MBBL UI ERROR ([3b1dd5d](https://github.com/VoidPanther0/voidpanther-patches/commit/3b1dd5d5a9b5ab5d372961f56466a14b0de495b4))
+* release v2.0.0 ([09a50a3](https://github.com/VoidPanther0/voidpanther-patches/commit/09a50a314e675fa57e8e857600ede41bdf2cc0de))
+* release v2.0.0 ([eaf3191](https://github.com/VoidPanther0/voidpanther-patches/commit/eaf3191d3ad100ed07d3fffbf3eed4b25cad6b75))
+* release v2.0.0 ([882277f](https://github.com/VoidPanther0/voidpanther-patches/commit/882277fc73a12e879f71dcb0df44bcce626a7149))
+* release v2.0.0 ([d9ad763](https://github.com/VoidPanther0/voidpanther-patches/commit/d9ad763223eee51214b5ba37b8485d06fb4b80b5))
+
 ## [1.10.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.9.0...v1.10.0) (2026-12-28)
 
 ### ✨ New Features
