@@ -38,7 +38,7 @@ val mlbbPatchSettingsPatch = patch(
             MlbbActivityOnWindowFocusFingerprint.method.addInstructions(
                 focusIndex,
                 """
-                    if-nez p1, :mlbb_no_focus
+                    if-eqz p1, :mlbb_no_focus
                     invoke-static { p0 }, Lapp/morphe/extension/mlbb/MlbbPatchSettings;->attach(Landroid/app/Activity;)V
                     :mlbb_no_focus
                 """,

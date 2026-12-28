@@ -272,7 +272,10 @@ public final class MlbbPatchSettings {
             }
             View oldButton = attachedButton == null ? null : attachedButton.get();
             if (attachedActivity != null && attachedActivity.get() == activity
-                    && oldButton != null && oldButton.getParent() != null) return;
+                    && oldButton != null && oldButton.getParent() != null) {
+                try { oldButton.bringToFront(); } catch (Throwable ignored) {}
+                return;
+            }
 
             final int size = dp(activity, 46);
             final Button button = new Button(activity);
@@ -361,6 +364,10 @@ public final class MlbbPatchSettings {
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(button, params); } catch (Throwable ignored) { activity.addContentView(button, params); }
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(handle, hp); } catch (Throwable ignored) { activity.addContentView(handle, hp); }
             try { button.bringToFront(); handle.bringToFront(); button.invalidate(); handle.invalidate(); } catch (Throwable ignored) {}
+            try {
+                button.getClass().getMethod("setElevation", float.class).invoke(button, 1000f);
+                handle.getClass().getMethod("setElevation", float.class).invoke(handle, 1000f);
+            } catch (Throwable ignored) {}
             attachedActivity = new WeakReference<Activity>(activity);
             attachedButton = new WeakReference<View>(button);
             startFpsOverlay(activity);
