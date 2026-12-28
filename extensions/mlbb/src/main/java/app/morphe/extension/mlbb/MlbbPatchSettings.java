@@ -256,6 +256,13 @@ public final class MlbbPatchSettings {
     public static void attach(final Activity activity) {
         if (activity == null) return;
         try {
+            // Ensure on UI thread and after Unity view is ready.
+            if (android.os.Looper.myLooper() != android.os.Looper.getMainLooper()) {
+                activity.runOnUiThread(new Runnable() { @Override public void run() { attach(activity); } });
+                return;
+            }
+        } catch (Throwable ignored) {}
+        try {
             final int keepOn = isKeepScreenOnEnabled(activity) ? 0x00000080 : 0;
             if (keepOn != 0) {
                 try {
@@ -353,9 +360,15 @@ public final class MlbbPatchSettings {
             });
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(button, params); } catch (Throwable ignored) { activity.addContentView(button, params); }
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(handle, hp); } catch (Throwable ignored) { activity.addContentView(handle, hp); }
+            try { button.bringToFront(); handle.bringToFront(); button.invalidate(); handle.invalidate(); } catch (Throwable ignored) {}
             attachedActivity = new WeakReference<Activity>(activity);
             attachedButton = new WeakReference<View>(button);
             startFpsOverlay(activity);
+            // Retry once after layout settles (Unity surface may reorder).
+            try {
+                final View bRef = button; final View hRef = handle;
+                bRef.postDelayed(new Runnable() { @Override public void run() { try { bRef.bringToFront(); hRef.bringToFront(); } catch (Throwable ignored) {} } }, 1500);
+            } catch (Throwable ignored) {}
         } catch (Throwable ignored) {}
     }
 
