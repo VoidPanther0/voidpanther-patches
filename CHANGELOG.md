@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.7.0...v1.8.0) (2026-12-28)
+
+### ✨ New Features
+
+* **mlbb:** add 53 MLBB patches, movable transparent in-game menu, and expanded toggles ([82204c7](https://github.com/VoidPanther0/voidpanther-patches/commit/82204c732553bcd91e1182fdffd2dcdb8b66cd0c))
+
 ## [1.7.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.6.0...v1.7.0) (2026-12-27)
 
 ### ✨ New Features
