@@ -184,6 +184,11 @@ public final class MlbbPatchSettings {
 
     private static WeakReference<Activity> attachedActivity;
     private static WeakReference<View> attachedButton;
+    private static WeakReference<android.widget.TextView> fpsViewRef;
+    private static final android.os.Handler fpsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static int fpsFrames = 0;
+    private static long fpsLast = 0;
+    private static boolean fpsRunning = false;
 
     private MlbbPatchSettings() {}
 
@@ -350,6 +355,75 @@ public final class MlbbPatchSettings {
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(handle, hp); } catch (Throwable ignored) { activity.addContentView(handle, hp); }
             attachedActivity = new WeakReference<Activity>(activity);
             attachedButton = new WeakReference<View>(button);
+            startFpsOverlay(activity);
+        } catch (Throwable ignored) {}
+    }
+
+    public static void startFpsOverlay(final Activity activity) {
+        if (activity == null) return;
+        try {
+            if (!isEnabled(activity, "show_fps", false)) {
+                android.widget.TextView old = fpsViewRef == null ? null : fpsViewRef.get();
+                if (old != null) old.setVisibility(View.GONE);
+                return;
+            }
+            android.widget.TextView existing = fpsViewRef == null ? null : fpsViewRef.get();
+            if (existing != null && existing.getParent() != null) {
+                existing.setVisibility(View.VISIBLE);
+                return;
+            }
+            final android.widget.TextView tv = new android.widget.TextView(activity);
+            tv.setText("FPS: --");
+            tv.setTextColor(0xFF00FF7A);
+            tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            tv.setPadding(dp(activity,8), dp(activity,4), dp(activity,8), dp(activity,4));
+            GradientDrawable bg = new GradientDrawable();
+            bg.setColor(0x88000000);
+            bg.setCornerRadius(dp(activity,8));
+            bg.setStroke(dp(activity,1), 0xFF00FF7A);
+            tv.setBackground(bg);
+            FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+            fp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+            fp.topMargin = dp(activity, 8);
+            tv.setLayoutParams(fp);
+            try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(tv, fp); } catch (Throwable ignored) { activity.addContentView(tv, fp); }
+            fpsViewRef = new WeakReference<android.widget.TextView>(tv);
+
+            if (!fpsRunning) {
+                fpsRunning = true;
+                fpsLast = android.os.SystemClock.uptimeMillis();
+                fpsFrames = 0;
+                final Runnable[] ticker = new Runnable[1];
+                final Runnable frame = new Runnable() {
+                    @Override public void run() {
+                        fpsFrames++;
+                        if (fpsRunning) {
+                            try { android.view.Choreographer.getInstance().postFrameCallback(new android.view.Choreographer.FrameCallback(){ @Override public void doFrame(long l){ frame.run(); } }); } catch (Throwable ignored) { fpsHandler.postDelayed(this, 16); }
+                        }
+                    }
+                };
+                ticker[0] = new Runnable() {
+                    @Override public void run() {
+                        try {
+                            long now = android.os.SystemClock.uptimeMillis();
+                            long dt = now - fpsLast;
+                            if (dt <= 0) dt = 1000;
+                            int fps = (int) (fpsFrames * 1000L / dt);
+                            fpsFrames = 0;
+                            fpsLast = now;
+                            android.widget.TextView t = fpsViewRef == null ? null : fpsViewRef.get();
+                            if (t != null) {
+                                boolean show = isEnabled(activity, "show_fps", false);
+                                t.setVisibility(show ? View.VISIBLE : View.GONE);
+                                if (show) t.setText("FPS: " + fps);
+                            }
+                        } catch (Throwable ignored) {}
+                        if (fpsRunning) fpsHandler.postDelayed(this, 1000);
+                    }
+                };
+                try { android.view.Choreographer.getInstance().postFrameCallback(new android.view.Choreographer.FrameCallback(){ @Override public void doFrame(long l){ frame.run(); } }); } catch (Throwable ignored) { fpsHandler.postDelayed(frame, 16); }
+                fpsHandler.postDelayed(ticker[0], 1000);
+            }
         } catch (Throwable ignored) {}
     }
 
