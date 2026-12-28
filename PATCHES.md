@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v1.8.0** (`main`) · **211 patches** across **14 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v1.9.0** (`main`) · **212 patches** across **14 apps** · back to [README](README.md)
 
 ---
 
@@ -228,6 +228,7 @@
 | **Hide nickname locally** | Hides your nickname locally in the in-game UI by default.. |
 | **In-game patch settings** | Adds an in-game button that opens switches for the client-side patches. |
 | **Keep screen on during matches** | Keeps the screen awake during gameplay to prevent idle dimming.. |
+| **Real-time FPS overlay** | Shows a real-time FPS counter overlay on screen during gameplay. |
 | **Show FPS overlay** | Enables FPS overlay toggle by default in the in-game settings.. |
 | **Show all player icons on minimap** | Enables minimap/entity icon visibility so player icons remain visible including hidden/brush states when offsets are supplied.. |
 | **Show enemy HP ESP** | Enables enemy HP/health display toggle by default in the in-game settings.. |

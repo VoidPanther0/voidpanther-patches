@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.8.0...v1.9.0) (2026-12-28)
+
+### ✨ New Features
+
+* **mlbb:** Fix MLBB settings button visibility with onCreate/focus hooks and UI bring-to-front ([ab688d3](https://github.com/VoidPanther0/voidpanther-patches/commit/ab688d36b82beb058f4f26a279f4f57e5925bc9c))
+
 ## [1.8.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v1.7.0...v1.8.0) (2026-12-28)
 
 ### ✨ New Features
