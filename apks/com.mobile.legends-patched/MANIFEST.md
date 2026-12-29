@@ -2,24 +2,28 @@
 
 - package: `com.mobile.legends`
 - version: `2.2.38.12583` (versionCode 211812583)
-- patches bundle: `patches-1.9.0.mpp`
-- patched at: 2026-12-28T15:08:50+00:00
+- patches bundle: `patches-2.1.1.mpp`
+- patched at: 2026-12-29T04:51:08+00:00
 - signing key: `signing.keystore` alias `morphe`
 
 ## Patches applied
 
 - In-game patch settings
+- Show FPS overlay
 
 ## Output APKs
 
 | file | bytes |
 |---|---|
-| `com.mobile.legends.apk` | 114,731,033 |
+| `base.apk` | 114,739,225 |
+| `config.arm64_v8a.apk` | 39,840,534 |
+| `PlayAssetPack.apk` | 8,474 |
+| `PlayAssetPack.config.countries_fr.apk` | 2,098,531 |
 
 ## Install
 
 ```
-adb install-multiple --no-incremental -r "com.mobile.legends.apk"
+adb install-multiple --no-incremental -r "base.apk" "config.arm64_v8a.apk" "PlayAssetPack.apk" "PlayAssetPack.config.countries_fr.apk"
 ```
 
 `--no-incremental` is deliberate; the install set must be signed with one key or the

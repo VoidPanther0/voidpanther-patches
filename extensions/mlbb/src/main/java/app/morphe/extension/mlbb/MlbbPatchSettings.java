@@ -184,6 +184,8 @@ public final class MlbbPatchSettings {
 
     private static WeakReference<Activity> attachedActivity;
     private static WeakReference<View> attachedButton;
+    private static WeakReference<android.app.Dialog> activeDialog;
+    private static long lastMenuClickMs = 0L;
     private static WeakReference<android.widget.TextView> fpsViewRef;
     private static final android.os.Handler fpsHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private static int fpsFrames = 0;
@@ -301,12 +303,40 @@ public final class MlbbPatchSettings {
             button.setLayoutParams(params);
             try { if (prefs(activity).getBoolean(KEY_MENU_HIDDEN, false)) button.setVisibility(View.GONE); } catch (Throwable ignored) {}
 
+            // Add a small companion hide/show handle so menu can be hidden to see map.
+            final Button handle = new Button(activity);
+            handle.setText("V");
+            handle.setContentDescription("VoidPanter MLBB toggle");
+            handle.setTextColor(0xCCFFFFFF);
+            handle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
+            handle.setPadding(0,0,0,0);
+            GradientDrawable hbg = new GradientDrawable(); hbg.setShape(GradientDrawable.OVAL); hbg.setColor(0x66101018); hbg.setStroke(dp(activity,1), 0x8800E5FF); handle.setBackground(hbg);
+            final FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(activity,26), dp(activity,26));
+            hp.gravity = Gravity.TOP | 0x00000003;
+            hp.leftMargin = mx + size - dp(activity, 6); hp.topMargin = my - dp(activity, 8);
+            handle.setLayoutParams(hp);
+            handle.setAlpha(0.55f);
+            handle.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    try {
+                        if (button.getVisibility() == View.VISIBLE) {
+                            button.setVisibility(View.GONE);
+                            prefs(activity).edit().putBoolean(KEY_MENU_HIDDEN, true).apply();
+                        } else {
+                            button.setVisibility(View.VISIBLE);
+                            prefs(activity).edit().putBoolean(KEY_MENU_HIDDEN, false).apply();
+                        }
+                    } catch (Throwable ignored) {}
+                }
+            });
+
             // Draggable + click: drag moves, small tap opens menu.
             button.setOnTouchListener(new View.OnTouchListener() {
                 float dX, dY, startX, startY; long downTime;
                 @Override public boolean onTouch(View v, android.view.MotionEvent event) {
                     try {
                         FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) v.getLayoutParams();
+                        FrameLayout.LayoutParams hlp = (FrameLayout.LayoutParams) handle.getLayoutParams();
                         int action = event.getActionMasked();
                         if (action == android.view.MotionEvent.ACTION_DOWN) {
                             dX = event.getRawX() - lp.leftMargin;
@@ -319,46 +349,31 @@ public final class MlbbPatchSettings {
                             if (lp.leftMargin < 0) lp.leftMargin = 0;
                             if (lp.topMargin < 0) lp.topMargin = 0;
                             v.setLayoutParams(lp);
+                            hlp.leftMargin = lp.leftMargin + size - dp(activity, 6);
+                            hlp.topMargin = lp.topMargin - dp(activity, 8);
+                            handle.setLayoutParams(hlp);
                             return true;
                         } else if (action == android.view.MotionEvent.ACTION_UP) {
                             float dx = Math.abs(event.getRawX() - startX);
                             float dy = Math.abs(event.getRawY() - startY);
                             long dt = android.os.SystemClock.uptimeMillis() - downTime;
+                            hlp.leftMargin = lp.leftMargin + size - dp(activity, 6);
+                            hlp.topMargin = lp.topMargin - dp(activity, 8);
+                            handle.setLayoutParams(hlp);
                             try { prefs(activity).edit().putInt(KEY_MENU_X, lp.leftMargin).putInt(KEY_MENU_Y, lp.topMargin).apply(); } catch (Throwable ignored) {}
                             if (dx < dp(activity, 8) && dy < dp(activity, 8) && dt < 400) {
+                                long now = android.os.SystemClock.uptimeMillis();
+                                if (now - lastMenuClickMs < 450) return true;
+                                lastMenuClickMs = now;
+                                android.util.Log.d("VPMlbb", "tap opens menu, dt=" + dt);
                                 showDialog(activity);
+                            } else {
+                                android.util.Log.d("VPMlbb", "tap ignored dx=" + dx + " dy=" + dy + " dt=" + dt);
                             }
                             return true;
                         }
                     } catch (Throwable ignored) {}
                     return false;
-                }
-            });
-
-            // Add a small companion hide/show handle so menu can be hidden to see map.
-            final Button handle = new Button(activity);
-            handle.setText("V");
-            handle.setTextColor(0xCCFFFFFF);
-            handle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9f);
-            handle.setPadding(0,0,0,0);
-            GradientDrawable hbg = new GradientDrawable(); hbg.setShape(GradientDrawable.OVAL); hbg.setColor(0x66101018); hbg.setStroke(dp(activity,1), 0x8800E5FF); handle.setBackground(hbg);
-            final FrameLayout.LayoutParams hp = new FrameLayout.LayoutParams(dp(activity,26), dp(activity,26));
-            hp.gravity = Gravity.TOP | 0x00000003;
-            hp.leftMargin = mx + size - dp(activity, 6); hp.topMargin = my - dp(activity, 8);
-            handle.setAlpha(0.55f);
-            handle.setOnClickListener(new View.OnClickListener() {
-                @Override public void onClick(View v) {
-                    try {
-                        boolean hidden = button.getVisibility() != View.VISIBLE;
-                        // if visible -> hide, if hidden -> show
-                        if (button.getVisibility() == View.VISIBLE) {
-                            button.setVisibility(View.GONE);
-                            prefs(activity).edit().putBoolean(KEY_MENU_HIDDEN, true).apply();
-                        } else {
-                            button.setVisibility(View.VISIBLE);
-                            prefs(activity).edit().putBoolean(KEY_MENU_HIDDEN, false).apply();
-                        }
-                    } catch (Throwable ignored) {}
                 }
             });
             try { ((FrameLayout) activity.getWindow().getDecorView().findViewById(android.R.id.content)).addView(button, params); } catch (Throwable ignored) { activity.addContentView(button, params); }
@@ -374,9 +389,20 @@ public final class MlbbPatchSettings {
             // Retry once after layout settles (Unity surface may reorder).
             try {
                 final View bRef = button; final View hRef = handle;
-                bRef.postDelayed(new Runnable() { @Override public void run() { try { bRef.bringToFront(); hRef.bringToFront(); } catch (Throwable ignored) {} } }, 1500);
+                bRef.postDelayed(new Runnable() { @Override public void run() {
+                    try {
+                        if (bRef.getParent() != null) {
+                            bRef.bringToFront();
+                            hRef.bringToFront();
+                        } else {
+                            attach(activity);
+                        }
+                    } catch (Throwable ignored) {}
+                } }, 1500);
             } catch (Throwable ignored) {}
-        } catch (Throwable ignored) {}
+        } catch (Throwable t) {
+            android.util.Log.w("VPMlbb", "attach failed", t);
+        }
     }
 
     public static void startFpsOverlay(final Activity activity) {
@@ -413,38 +439,45 @@ public final class MlbbPatchSettings {
                 fpsRunning = true;
                 fpsLast = android.os.SystemClock.uptimeMillis();
                 fpsFrames = 0;
-                final Runnable[] ticker = new Runnable[1];
-                final Runnable frame = new Runnable() {
-                    @Override public void run() {
-                        fpsFrames++;
-                        if (fpsRunning) {
-                            try { android.view.Choreographer.getInstance().postFrameCallback(new android.view.Choreographer.FrameCallback(){ @Override public void doFrame(long l){ frame.run(); } }); } catch (Throwable ignored) { fpsHandler.postDelayed(this, 16); }
-                        }
-                    }
-                };
-                ticker[0] = new Runnable() {
-                    @Override public void run() {
-                        try {
-                            long now = android.os.SystemClock.uptimeMillis();
-                            long dt = now - fpsLast;
-                            if (dt <= 0) dt = 1000;
-                            int fps = (int) (fpsFrames * 1000L / dt);
-                            fpsFrames = 0;
-                            fpsLast = now;
-                            android.widget.TextView t = fpsViewRef == null ? null : fpsViewRef.get();
-                            if (t != null) {
-                                boolean show = isEnabled(activity, "show_fps", false);
-                                t.setVisibility(show ? View.VISIBLE : View.GONE);
-                                if (show) t.setText("FPS: " + fps);
-                            }
-                        } catch (Throwable ignored) {}
-                        if (fpsRunning) fpsHandler.postDelayed(this, 1000);
-                    }
-                };
-                try { android.view.Choreographer.getInstance().postFrameCallback(new android.view.Choreographer.FrameCallback(){ @Override public void doFrame(long l){ frame.run(); } }); } catch (Throwable ignored) { fpsHandler.postDelayed(frame, 16); }
-                fpsHandler.postDelayed(ticker[0], 1000);
+                FpsFrameCounter counter = new FpsFrameCounter();
+                try { android.view.Choreographer.getInstance().postFrameCallback(counter); }
+                catch (Throwable ignored) { fpsHandler.postDelayed(counter, 16); }
+                fpsHandler.postDelayed(new FpsTicker(activity), 1000);
             }
         } catch (Throwable ignored) {}
+    }
+
+    private static final class FpsFrameCounter implements android.view.Choreographer.FrameCallback, Runnable {
+        @Override public void run() { doFrame(0L); }
+        @Override public void doFrame(long frameTimeNanos) {
+            fpsFrames++;
+            if (fpsRunning) {
+                try { android.view.Choreographer.getInstance().postFrameCallback(this); }
+                catch (Throwable ignored) { fpsHandler.postDelayed(this, 16); }
+            }
+        }
+    }
+
+    private static final class FpsTicker implements Runnable {
+        private final Activity activity;
+        FpsTicker(Activity activity) { this.activity = activity; }
+        @Override public void run() {
+            try {
+                long now = android.os.SystemClock.uptimeMillis();
+                long dt = now - fpsLast;
+                if (dt <= 0) dt = 1000;
+                int fps = (int) (fpsFrames * 1000L / dt);
+                fpsFrames = 0;
+                fpsLast = now;
+                android.widget.TextView t = fpsViewRef == null ? null : fpsViewRef.get();
+                if (t != null) {
+                    boolean show = isEnabled(activity, "show_fps", false);
+                    t.setVisibility(show ? View.VISIBLE : View.GONE);
+                    if (show) t.setText("FPS: " + fps);
+                }
+            } catch (Throwable ignored) {}
+            if (fpsRunning) fpsHandler.postDelayed(this, 1000);
+        }
     }
 
     private static int dp(Context context, int value) {
@@ -505,10 +538,8 @@ public final class MlbbPatchSettings {
         return null;
     }
 
-    private static boolean applyOffsetsFile(Context context, byte[] data, String libName) {
-        boolean changed = false;
+    private static java.io.File findOffsetsFile(Context context) {
         try {
-            // Search order: app external files, then Download
             java.io.File dir = null;
             try { dir = (java.io.File) context.getClass().getMethod("getExternalFilesDir", String.class).invoke(context, (String) null); } catch (Throwable ignored) {}
             java.io.File downloadDir = null;
@@ -524,8 +555,33 @@ public final class MlbbPatchSettings {
                 new java.io.File("/sdcard/Download/mlbb_offsets.json"),
                 new java.io.File("/sdcard/mlbb_offsets.json")
             };
-            java.io.File f = null;
-            for (int i=0;i<candidates.length;i++) { java.io.File c=candidates[i]; if (c!=null && c.exists() && c.isFile()) { f=c; break; } }
+            for (int i=0;i<candidates.length;i++) {
+                java.io.File c=candidates[i];
+                if (c!=null && c.exists() && c.isFile()) return c;
+            }
+        } catch (Throwable ignored) {}
+        return null;
+    }
+
+    private static boolean hasUsableOffsets(Context context) {
+        try {
+            java.io.File f = findOffsetsFile(context);
+            if (f == null) return false;
+            byte[] raw = readAll(f);
+            if (raw == null) return false;
+            String json = new String(raw, "UTF-8");
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"offset\"\\s*:\\s*\"0x([0-9a-fA-F]+)\"").matcher(json);
+            while (m.find()) {
+                if (Long.parseLong(m.group(1), 16) != 0L) return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private static boolean applyOffsetsFile(Context context, byte[] data, String libName) {
+        boolean changed = false;
+        try {
+            java.io.File f = findOffsetsFile(context);
             if (f == null) return false;
             byte[] raw = readAll(f);
             if (raw == null) return false;
@@ -739,7 +795,18 @@ public final class MlbbPatchSettings {
     }
     private static void showDialog(final Activity activity) {
         try {
+            android.app.Dialog prev = activeDialog == null ? null : activeDialog.get();
+            if (prev != null && prev.isShowing()) {
+                android.util.Log.d("VPMlbb", "menu already showing");
+                return;
+            }
             final SharedPreferences preferences = prefs(activity);
+            final boolean offsetsReady = hasUsableOffsets(activity);
+            final java.util.List<Integer> visible = new java.util.ArrayList<Integer>();
+            for (int i = 0; i < KEYS.length; i++) {
+                if (!offsetsReady && LABELS[i].contains("(needs offsets)")) continue;
+                visible.add(Integer.valueOf(i));
+            }
             // Build custom UI via reflection to avoid compile-time stub gaps.
             Class<?> llCls = Class.forName("android.widget.LinearLayout");
             Class<?> svCls = Class.forName("android.widget.ScrollView");
@@ -752,7 +819,7 @@ public final class MlbbPatchSettings {
             try { llCls.getMethod("setBackgroundColor", int.class).invoke(root, 0xF2141822); } catch (Throwable ignored) {}
 
             Object header = tvCls.getConstructor(Context.class).newInstance(activity);
-            tvCls.getMethod("setText", CharSequence.class).invoke(header, "VoidPanter MLBB  |  " + KEYS.length + " patches");
+            tvCls.getMethod("setText", CharSequence.class).invoke(header, "VoidPanter MLBB  |  " + visible.size() + " patches");
             tvCls.getMethod("setTextColor", int.class).invoke(header, 0xFF00E5FF);
             tvCls.getMethod("setTextSize", int.class, float.class).invoke(header, TypedValue.COMPLEX_UNIT_SP, 18f);
             try {
@@ -763,7 +830,9 @@ public final class MlbbPatchSettings {
             llCls.getMethod("addView", View.class).invoke(root, header);
 
             Object sub = tvCls.getConstructor(Context.class).newInstance(activity);
-            tvCls.getMethod("setText", CharSequence.class).invoke(sub, "Safe defaults ON. Risky/offset cheats OFF. Offsets: /sdcard/Download/mlbb_offsets.json | Drag VP button. Tap V to hide/show.");
+            tvCls.getMethod("setText", CharSequence.class).invoke(sub, offsetsReady
+                ? "Offsets loaded. Drag VP button. Tap V to hide/show."
+                : "Safe defaults ON. Offset cheats hidden until /sdcard/Download/mlbb_offsets.json has real RVAs. Drag VP. Tap V to hide/show.");
             tvCls.getMethod("setTextColor", int.class).invoke(sub, 0xFFB0BEC5);
             tvCls.getMethod("setTextSize", int.class, float.class).invoke(sub, TypedValue.COMPLEX_UNIT_SP, 11f);
             llCls.getMethod("addView", View.class).invoke(root, sub);
@@ -800,12 +869,12 @@ public final class MlbbPatchSettings {
 
             final Class<?> swFinal = swCls;
             String lastCat = "";
-            for (int i = 0; i < KEYS.length; i++) {
-                final int idx = i;
-                final String key = KEYS[i];
-                final String label = LABELS[i];
-                final boolean def = DEFAULTS[i];
-                String cat = categoryForIndex(i);
+            for (int vi = 0; vi < visible.size(); vi++) {
+                final int idx = visible.get(vi).intValue();
+                final String key = KEYS[idx];
+                final String label = LABELS[idx];
+                final boolean def = DEFAULTS[idx];
+                String cat = categoryForIndex(idx);
                 if (!cat.equals(lastCat)) {
                     lastCat = cat;
                     try {
@@ -835,6 +904,7 @@ public final class MlbbPatchSettings {
                                 preferences.edit().putBoolean(key, nv).apply();
                                 rowObj.getClass().getMethod("setText", CharSequence.class).invoke(rowObj, (nv?"[ON]  ":"[OFF] ") + label);
                                 rowObj.getClass().getMethod("setTextColor", int.class).invoke(rowObj, nv ? 0xFF7CFF7C : 0xFFE0E0E0);
+                                if (KEY_SHOW_FPS.equals(key)) startFpsOverlay(activity);
                             } catch (Throwable ignored) {}
                         }
                     });
@@ -854,7 +924,10 @@ public final class MlbbPatchSettings {
                         new java.lang.reflect.InvocationHandler() {
                             public Object invoke(Object proxy, java.lang.reflect.Method method, Object[] args) {
                                 if (method != null && "onCheckedChanged".equals(method.getName()) && args != null && args.length >= 2) {
-                                    try { preferences.edit().putBoolean(key, ((Boolean) args[1]).booleanValue()).apply(); } catch (Throwable ignored) {}
+                                    try {
+                                        preferences.edit().putBoolean(key, ((Boolean) args[1]).booleanValue()).apply();
+                                        if (KEY_SHOW_FPS.equals(key)) startFpsOverlay(activity);
+                                    } catch (Throwable ignored) {}
                                 }
                                 return null;
                             }
@@ -883,6 +956,7 @@ public final class MlbbPatchSettings {
                     SharedPreferences.Editor editor = preferences.edit();
                     for (int i = 0; i < KEYS.length; i++) editor.putBoolean(KEYS[i], DEFAULTS[i]);
                     editor.apply();
+                    startFpsOverlay(activity);
                 }
             });
             b.setNeutralButton("Hide menu", new DialogInterface.OnClickListener() {
@@ -895,6 +969,12 @@ public final class MlbbPatchSettings {
                 }
             });
             AlertDialog dlg = b.show();
+            activeDialog = new WeakReference<android.app.Dialog>(dlg);
+            try {
+                dlg.setOnDismissListener(new DialogInterface.OnDismissListener() {
+                    @Override public void onDismiss(DialogInterface dialog) { activeDialog = null; }
+                });
+            } catch (Throwable ignored) {}
             try {
                 android.view.Window w = dlg.getWindow();
                 if (w != null) {
@@ -906,16 +986,18 @@ public final class MlbbPatchSettings {
                     w.clearFlags(android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND);
                 }
             } catch (Throwable ignored) {}
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            android.util.Log.w("VPMlbb", "showDialog failed", t);
             // ultimate fallback
             try {
                 final SharedPreferences preferences = prefs(activity);
                 final boolean[] checked = new boolean[KEYS.length];
                 for (int i = 0; i < KEYS.length; i++) checked[i] = preferences.getBoolean(KEYS[i], DEFAULTS[i]);
-                new AlertDialog.Builder(activity).setTitle("VoidPanter | MLBB")
+                AlertDialog fallback = new AlertDialog.Builder(activity).setTitle("VoidPanter | MLBB")
                     .setMultiChoiceItems(LABELS, checked, new DialogInterface.OnMultiChoiceClickListener() {
                         @Override public void onClick(DialogInterface dialog, int which, boolean isChecked) { preferences.edit().putBoolean(KEYS[which], isChecked).apply(); }
                     }).setPositiveButton("Close", null).show();
+                activeDialog = new WeakReference<android.app.Dialog>(fallback);
             } catch (Throwable ignored2) {}
         }
     }
