@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "patches": [
     {
       "name": "Add InAppWebView FileProvider",
@@ -112,7 +112,142 @@
     },
     {
       "name": "Block AnalyticsSDK hooks",
+      "description": "Blocks AnalyticsSDK activity notification tracking calls.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block AnalyticsSDK hooks",
       "description": "Blocks AnalyticsSDK hook calls by default..",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block CPU and memory telemetry",
+      "description": "Stops scheduled CPU and memory usage telemetry collection.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Fabric/Crashlytics SDK",
+      "description": "Prevents Fabric and Crashlytics initialization and event reporting.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block Java exception and crash handlers",
+      "description": "Prevents exception reporting handlers from installing and transmitting crashes.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block SDK report uploads",
+      "description": "Blocks SDK report and cold start upload transmissions.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -165,6 +300,33 @@
       "options": []
     },
     {
+      "name": "Block file observer registration",
+      "description": "Stops MobaFileObserver from tracking app asset modifications.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Block in-app update manager",
       "description": "Blocks in-app update manager prompts by default..",
       "default": false,
@@ -192,8 +354,89 @@
       "options": []
     },
     {
+      "name": "Block location collection",
+      "description": "Stops GoogleLocationUtil from requesting device location.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block logcat collection",
+      "description": "Stops exception and crash reporters from draining logcat.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Block notification report callbacks",
       "description": "Blocks notification report callbacks by default..",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Block screenshot listener",
+      "description": "Prevents ScreenshotListener from registering screenshot callbacks.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -427,6 +670,60 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass emulator and root detection",
+      "description": "Forces root and emulator detection checks to return false when enabled.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass native library verification",
+      "description": "Forces dynamic library verification checks to succeed.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
               "description": null
             }
           ]
@@ -5476,6 +5773,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Spoof device identifiers",
+      "description": "Returns mock values for Android ID, MAC address and device identifiers.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.mobile.legends",
+          "name": "Mobile Legends: Bang Bang",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.2.38.12583",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 21,
               "description": null
             }
           ]

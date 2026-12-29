@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.2.0** (`main`) · **212 patches** across **14 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.3.0** (`main`) · **222 patches** across **14 apps** · back to [README](README.md)
 
 ---
 
@@ -180,10 +180,19 @@
 
 | Patch | Details |
 |---|---|
-| **Block AnalyticsSDK hooks** | Blocks AnalyticsSDK hook calls by default.. |
-| **Block SDK report uploads** | Blocks SDK report/crash upload calls by default.. |
+| **Block AnalyticsSDK hooks** | Blocks AnalyticsSDK activity notification tracking calls. |
+| **Block CPU and memory telemetry** | Stops scheduled CPU and memory usage telemetry collection. |
+| **Block Fabric/Crashlytics SDK** | Prevents Fabric and Crashlytics initialization and event reporting. |
+| **Block Java exception and crash handlers** | Prevents exception reporting handlers from installing and transmitting crashes. |
+| **Block SDK report uploads** | Blocks SDK report and cold start upload transmissions. |
+| **Block file observer registration** | Stops MobaFileObserver from tracking app asset modifications. |
 | **Block in-app update manager** | Blocks in-app update manager prompts by default.. |
+| **Block location collection** | Stops GoogleLocationUtil from requesting device location. |
+| **Block logcat collection** | Stops exception and crash reporters from draining logcat. |
 | **Block notification report callbacks** | Blocks notification report callbacks by default.. |
+| **Block screenshot listener** | Prevents ScreenshotListener from registering screenshot callbacks. |
+| **Bypass emulator and root detection** | Forces root and emulator detection checks to return false when enabled. |
+| **Bypass native library verification** | Forces dynamic library verification checks to succeed. |
 | **Disable Firebase Analytics collection** | Forces Firebase Analytics collection off when the app turns it on. |
 | **Disable Firebase Analytics event logging** | Drops events sent to Firebase Analytics. |
 | **Disable ads and promos** | Disables ad/promo SDK surfaces by default where supported.. |
@@ -238,6 +247,7 @@
 | **Show hero icons ESP** | Enables hero icon/minimap ESP toggle by default in the in-game settings.. |
 | **Show monster/jungle ESP** | Enables monster and jungle ESP toggle by default in the in-game settings.. |
 | **Show tower range vision** | Enables tower range vision toggle by default in the in-game settings.. |
+| **Spoof device identifiers** | Returns mock values for Android ID, MAC address and device identifiers. |
 | **Unlock highest display refresh rate** | Selects the highest supported display refresh rate instead of capping it to the in-game FPS setting. |
 
 ---

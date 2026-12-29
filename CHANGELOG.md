@@ -1,3 +1,9 @@
+## [2.3.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.2.0...v2.3.0) (2026-12-29)
+
+### ✨ New Features
+
+* add MLBB game patches and IL2CPP dumper integration ([f0180a4](https://github.com/VoidPanther0/voidpanther-patches/commit/f0180a4dc76a2253f76c7ffa7464498605f10529))
+
 ## [2.2.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.1.0...v2.2.0) (2026-12-29)
 
 ### ✨ New Features
