@@ -83,6 +83,19 @@ public final class MlbbPatchSettings {
     private static final String KEY_HIDE_GRASS = "hide_grass";
     private static final String KEY_SHOW_COOLDOWN_ENEMY = "show_cd_enemy";
     private static final String KEY_AUTO_RECALL_LOWHP = "auto_recall_lowhp";
+    // Java-layer real hooks (no native offsets required)
+    private static final String KEY_BYPASS_VPN_DETECTION = "bypass_vpn_detection";
+    private static final String KEY_SPOOF_SYSTEM_PROPS = "spoof_system_props";
+    private static final String KEY_BLOCK_FILE_OBSERVER = "block_file_observer";
+    private static final String KEY_BLOCK_SCREENSHOT_LISTENER = "block_screenshot_listener";
+    private static final String KEY_BLOCK_LOCATION = "block_location";
+    private static final String KEY_BLOCK_LOGCAT = "block_logcat";
+    private static final String KEY_BLOCK_TELEMETRY = "block_telemetry";
+    private static final String KEY_BLOCK_BLOW_DETECTOR = "block_blow_detector";
+    private static final String KEY_FORCE_MAX_FPS = "force_max_fps";
+    private static final String KEY_SPOOF_DEVICE_IDS = "spoof_device_ids";
+    private static final String KEY_BLOCK_ADJUST = "block_adjust";
+    private static final String KEY_BLOCK_FABRIC = "block_fabric";
 
     private static final String[] KEYS = {
         KEY_REFRESH_RATE, KEY_FIREBASE_LOGGING, KEY_FIREBASE_COLLECTION, KEY_UPDATE_PROMPT,
@@ -100,7 +113,11 @@ public final class MlbbPatchSettings {
         KEY_UNLOCK_SKIN_HERO, KEY_UNLOCK_FPS,
         KEY_ANTI_AFK, KEY_AUTO_RECALL_LOWHP, KEY_HIDE_NAME,
         KEY_BLOCK_ANTI_CHEAT_REPORT, KEY_DISABLE_ADS, KEY_BYPASS_SSL_PIN,
-        KEY_ENEMY_HP, KEY_ENEMY_OUTLINE, KEY_MONSTER_ESP, KEY_HERO_ICON, KEY_SHOW_FPS
+        KEY_ENEMY_HP, KEY_ENEMY_OUTLINE, KEY_MONSTER_ESP, KEY_HERO_ICON, KEY_SHOW_FPS,
+        KEY_BYPASS_VPN_DETECTION, KEY_SPOOF_SYSTEM_PROPS, KEY_BLOCK_FILE_OBSERVER,
+        KEY_BLOCK_SCREENSHOT_LISTENER, KEY_BLOCK_LOCATION, KEY_BLOCK_LOGCAT,
+        KEY_BLOCK_TELEMETRY, KEY_BLOCK_BLOW_DETECTOR, KEY_FORCE_MAX_FPS,
+        KEY_SPOOF_DEVICE_IDS, KEY_BLOCK_ADJUST, KEY_BLOCK_FABRIC
     };
     private static final String[] LABELS = {
         "Unlock highest refresh rate",
@@ -161,7 +178,19 @@ public final class MlbbPatchSettings {
         "Enemy outline ESP (needs offsets)",
         "Monster/jungle ESP (needs offsets)",
         "Hero icon/minimap icon ESP (needs offsets)",
-        "Show FPS overlay (client-side)"
+        "Show FPS overlay (client-side)",
+        "Bypass VPN detection",
+        "Spoof system property checks (emulator props)",
+        "Block file observer registration",
+        "Block screenshot listener",
+        "Block location collection",
+        "Block logcat collection",
+        "Block CPU/memory telemetry",
+        "Block blow detector",
+        "Force max frame rate (setFrameRate hook)",
+        "Spoof device identifiers",
+        "Block Adjust attribution",
+        "Block Fabric/Crashlytics SDK"
     };
     private static final boolean[] DEFAULTS = new boolean[LABELS.length];
     static {
@@ -243,6 +272,31 @@ public final class MlbbPatchSettings {
     public static boolean isCrashHandlerBlocked(Context context) { return isEnabled(context, KEY_CRASH_HANDLER_BLOCK, false) || isReportBlockEnabled(context); }
     public static boolean isAntiAfkEnabled(Context context) { return isEnabled(context, KEY_ANTI_AFK, true); }
     public static boolean isDisableAdsEnabled(Context context) { return isEnabled(context, KEY_DISABLE_ADS, false); }
+    public static boolean isSslPinningBypassEnabled(Context context) { return isEnabled(context, KEY_BYPASS_SSL_PIN, false); }
+    public static boolean isVpnDetectionBypassed(Context context) { return isEnabled(context, KEY_BYPASS_VPN_DETECTION, false); }
+    public static boolean isSystemPropertySpoofEnabled(Context context) { return isEnabled(context, KEY_SPOOF_SYSTEM_PROPS, false); }
+    public static boolean isFileObserverBlocked(Context context) { return isEnabled(context, KEY_BLOCK_FILE_OBSERVER, false); }
+    public static boolean isScreenshotListenerBlocked(Context context) { return isEnabled(context, KEY_BLOCK_SCREENSHOT_LISTENER, false); }
+    public static boolean isLocationBlocked(Context context) { return isEnabled(context, KEY_BLOCK_LOCATION, false); }
+    public static boolean isLogcatBlocked(Context context) { return isEnabled(context, KEY_BLOCK_LOGCAT, false); }
+    public static boolean isTelemetryBlocked(Context context) { return isEnabled(context, KEY_BLOCK_TELEMETRY, false); }
+    public static boolean isBlowDetectorBlocked(Context context) { return isEnabled(context, KEY_BLOCK_BLOW_DETECTOR, false); }
+    public static boolean isForceMaxFpsEnabled(Context context) { return isEnabled(context, KEY_FORCE_MAX_FPS, false); }
+    public static boolean isDeviceIdSpoofEnabled(Context context) { return isEnabled(context, KEY_SPOOF_DEVICE_IDS, false); }
+    public static boolean isAdjustBlocked(Context context) { return isEnabled(context, KEY_BLOCK_ADJUST, false); }
+    public static boolean isFabricBlocked(Context context) { return isEnabled(context, KEY_BLOCK_FABRIC, false); }
+
+    public static float overrideFrameRate(Context context, float original) {
+        return isEnabled(context, KEY_FORCE_MAX_FPS, false) ? 120.0f : original;
+    }
+
+    public static String spoofDeviceId(Context context, String kind) {
+        if (!isEnabled(context, KEY_SPOOF_DEVICE_IDS, false)) return null;
+        if ("android_id".equals(kind)) return "9774d56d682e549c";
+        if ("mac".equals(kind)) return "02:00:00:00:00:00";
+        if ("device_id".equals(kind)) return "0000000000000000";
+        return "00000000-0000-0000-0000-000000000000";
+    }
 
     private static boolean anyNativeEnabled(Context context) {
         String[] nativeKeys = {KEY_NATIVE_PROFILE_A,KEY_NATIVE_PROFILE_B,KEY_FORCE_120FPS,KEY_ESP_MINIMAP,KEY_AIMBOT,KEY_DAMAGE_BOOST,KEY_KILL_AURA,KEY_RADAR,KEY_MAPHACK,KEY_DRONE_VIEW,KEY_NO_FOG,KEY_NO_COOLDOWN,KEY_FAST_SKILL,KEY_ATTACK_SPEED,KEY_MOVE_SPEED,KEY_GOD_MODE,KEY_NO_MANA,KEY_AUTO_AIM,KEY_AUTO_SKILL,KEY_AUTO_BASIC,KEY_UNLOCK_SKIN_HERO,KEY_UNLOCK_FPS,KEY_CAMERA_ZOOM,KEY_SHOW_ENEMY,KEY_HIDE_NAME,KEY_BLOCK_ANTI_CHEAT_REPORT,KEY_FAST_RECALL,KEY_SUPER_REGEN,KEY_WALLHACK,KEY_TOWER_RANGE,KEY_HITBOX,KEY_MAGIC_DAMAGE,KEY_PHYS_DAMAGE,KEY_DEFENSE_ZERO,KEY_RESPAWN_FAST,KEY_HIDE_GRASS,KEY_SHOW_COOLDOWN_ENEMY,KEY_AUTO_RECALL_LOWHP,KEY_ENEMY_HP,KEY_ENEMY_OUTLINE,KEY_MONSTER_ESP,KEY_HERO_ICON};
@@ -779,6 +833,7 @@ public final class MlbbPatchSettings {
 
 
     private static String categoryForIndex(int i) {
+        if (i >= 59) return "Java hooks / Anti-detect / Privacy";
         if (i <= 9) return "Safe / Performance / Anti-detect";
         if (i <= 12) return "Anti-detect / Protection";
         if (i <= 15) return "Native Profiles (static offsets)";
