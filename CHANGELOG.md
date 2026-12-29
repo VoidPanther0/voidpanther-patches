@@ -1,3 +1,14 @@
+## [2.2.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.1.0...v2.2.0) (2026-12-29)
+
+### ✨ New Features
+
+* add GitHub Actions workflow for automated releases ([3aa41d3](https://github.com/VoidPanther0/voidpanther-patches/commit/3aa41d3da63b5e5ceece21e04029ae62d08da020))
+* add MLBB patch settings extension and configuration files ([57d2ce4](https://github.com/VoidPanther0/voidpanther-patches/commit/57d2ce486677284c101d2b6e89c2a69d2ba1fd3a))
+
+### 🐛 Bug Fixes
+
+* **mlbb:** fix in-game patch settings overlay and build mpe in CI ([d2dc7c1](https://github.com/VoidPanther0/voidpanther-patches/commit/d2dc7c1820ef31edae768d98f8bc63b63028b606))
+
 ## [2.1.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.0.0...v2.1.0) (2026-12-28)
 
 ### ✨ New Features
