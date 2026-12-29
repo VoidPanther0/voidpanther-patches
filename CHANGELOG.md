@@ -1,3 +1,10 @@
+## [2.4.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.3.0...v2.4.0) (2026-12-29)
+
+### ✨ New Features
+
+* add MLBB patch settings and smoke test infrastructure ([72ff90d](https://github.com/VoidPanther0/voidpanther-patches/commit/72ff90d192ec159f2e8599b7a71ac61839ee4a73))
+* add MlbbPatchSettings class for managing runtime patch configurations ([11abe01](https://github.com/VoidPanther0/voidpanther-patches/commit/11abe019b10710d32de39fc2c0b6be906d4407bf))
+
 ## [2.3.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.2.0...v2.3.0) (2026-12-29)
 
 ### ✨ New Features
