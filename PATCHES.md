@@ -1,6 +1,6 @@
 # Patches
 
-> Generated from `patches-list.json` — **v2.4.0** (`main`) · **182 patches** across **14 apps** · back to [README](README.md)
+> Generated from `patches-list.json` — **v2.5.0** (`main`) · **202 patches** across **15 apps** · back to [README](README.md)
 
 ---
 
@@ -309,5 +309,34 @@
 | **Disable QFX OneSignal identity tracking** | No-ops OneSignal login and logout calls to reduce cross-session identity linkage. |
 | **Disable QFX advertising ID** | Spoofs the Google Advertising ID and enables limit-ad-tracking to reduce ad tracking and attribution fingerprinting. |
 | **Disable QFX app backup** | Disables Android app backup in the manifest to reduce local data extraction surface. |
+
+---
+
+## Vianet (com.app.vianet)
+
+**Supported versions:** `3.2.3`
+
+| Patch | Details |
+|---|---|
+| **Bypass Vianet TLS certificate pinning** | Skips the OkHttp certificate pinner check so pinned hosts are accepted without validating the configured pins. Server-side TLS is unaffected. |
+| **Bypass forced Vianet in-app update** | Short-circuits the Play Core update callback and calls the app's normal completion handler directly so Splash resumes into the app instead of blocking on a forced update. |
+| **Disable Vianet Crashlytics registrar** | Returns an empty component list from the Crashlytics registrar so crash reporting services are not registered. |
+| **Disable Vianet Firebase Analytics screen tracking** | Skips Firebase Analytics screen reporting calls so screen transitions are not reported to analytics. |
+| **Disable Vianet GA4 event logging** | Drops events sent through the AppMeasurement event sink so GA4 analytics events are not logged locally. |
+| **Disable Vianet KYC update prompt flag** | Makes the login user model report that no KYC update is required, suppressing the client KYC prompt. Server-side KYC enforcement is unchanged. |
+| **Fake Vianet package order status for UI** | Makes IPTV and package-renew response status getters return "0" so the client UI shows the success branch. UI-only: it does not provision packages, IPTV, or billing state on the server. |
+| **Fallback to app after Vianet update cancel or failure** | Forces the cancelled and failed in-app update result paths to the normal app-completion handler instead of calling finishAffinity, so dismissing the update still enters the app. |
+| **Harden Vianet WebView settings** | Disables scripted pop-up windows, universal file-URL access, and file access on the Vianet WebView while leaving JavaScript and DOM storage enabled. |
+| **Ignore Vianet token-expired redirect** | Skips the LoginActivity launch in MainScreenActivity when the expired-token path runs. UI-only: server requests still require a valid session token. |
+| **Redirect Vianet API base URL** | Rewrites the Retrofit base URL to http://10.0.2.2:8080/ so API requests target a local proxy host. |
+| **Remove Vianet Authorization header** | Skips adding the Authorization header in the bearer auth interceptor so authenticated requests are sent without a token. |
+| **Remove Vianet ad services permissions** | Removes the ad-services advertising ID and attribution permissions from the manifest. |
+| **Remove Vianet platform header** | Skips adding the platform header in the request interceptor. The content-type header and request body are unchanged. |
+| **Route Vianet deep-link targets to NotificationActivity** | Forces every non-empty target_page deep link to match the Notification route so Splash opens NotificationActivity instead of falling back to MainActivity. |
+| **Suppress Vianet FCM push notifications** | Skips the FCM message handler so incoming push messages are not turned into system notifications. |
+| **Suppress Vianet FCM token registration** | Skips the new-token callback so the Firebase messaging token is not sent to the app backend. |
+| **Suppress Vianet dashboard notices** | Replaces the six server-driven dashboard notice messages with an empty string when the adapter binds them. UI-only: server data is unchanged. |
+| **Suppress Vianet router restart dialog** | Returns from the default dashboard click path before the router-restart "Attention" dialog is built. Other click cases and server-side router controls are unchanged. |
+| **Unexport Vianet NotificationActivity** | Sets NotificationActivity exported to false in the manifest so external apps cannot launch it with forged extras. In-app notification launches keep working. |
 
 ---

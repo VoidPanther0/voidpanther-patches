@@ -1,3 +1,9 @@
+## [2.5.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.4.0...v2.5.0) (2026-12-30)
+
+### ✨ New Features
+
+* add Vianet 3.2.3 patches (20 targets, com.app.vianet) ([832f96c](https://github.com/VoidPanther0/voidpanther-patches/commit/832f96c0a89eb859b23036b199d88a70bd767069))
+
 ## [2.4.0](https://github.com/VoidPanther0/voidpanther-patches/compare/v2.3.0...v2.4.0) (2026-12-29)
 
 ### ✨ New Features

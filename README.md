@@ -17,7 +17,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.4.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v2.4.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**182 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v2.5.0](https://github.com/VoidPanther0/voidpanther-patches/releases/tag/v2.5.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**202 patches** across **15 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -35,6 +35,7 @@ Click the button below, or manually add this repo url to Morphe Manager: https:/
 | 12 | [**Ncell App**](PATCHES.md#ncell-app-commventusncellactivity) | 13 | `8.4.0.0` | [`com.mventus.ncell.activity`](https://play.google.com/store/apps/details?id=com.mventus.ncell.activity) |
 | 13 | [**Nepal Telecom**](PATCHES.md#nepal-telecom-shirantechandroidnepaltelecom) | 14 | `4.0.50` | [`shirantech.android.nepaltelecom`](https://play.google.com/store/apps/details?id=shirantech.android.nepaltelecom) |
 | 14 | [**QFX Cinemas**](PATCHES.md#qfx-cinemas-comexolutusqfxcinemas) | 10 | `3.5.41` | [`com.exolutus.qfxcinemas`](https://play.google.com/store/apps/details?id=com.exolutus.qfxcinemas) |
+| 15 | [**Vianet**](PATCHES.md#vianet-comappvianet) | 20 | `3.2.3` | [`com.app.vianet`](https://play.google.com/store/apps/details?id=com.app.vianet) |
 <!-- PATCHES_END -->
 
 ### 🛠️ Building locally
