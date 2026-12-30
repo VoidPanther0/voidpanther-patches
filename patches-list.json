@@ -597,6 +597,33 @@
       "options": []
     },
     {
+      "name": "Bypass Vianet TLS certificate pinning",
+      "description": "Skips the OkHttp certificate pinner check so pinned hosts are accepted without validating the configured pins. Server-side TLS is unaffected.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Bypass WebView SSL errors",
       "description": "Accepts WebView SSL errors in AdvancedWebView so certificate errors do not block page loads.",
       "default": false,
@@ -697,6 +724,33 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Bypass forced Vianet in-app update",
+      "description": "Short-circuits the Play Core update callback and calls the app's normal completion handler directly so Splash resumes into the app instead of blocking on a forced update.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -3243,6 +3297,114 @@
       "options": []
     },
     {
+      "name": "Disable Vianet Crashlytics registrar",
+      "description": "Returns an empty component list from the Crashlytics registrar so crash reporting services are not registered.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Vianet Firebase Analytics screen tracking",
+      "description": "Skips Firebase Analytics screen reporting calls so screen transitions are not reported to analytics.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Vianet GA4 event logging",
+      "description": "Drops events sent through the AppMeasurement event sink so GA4 analytics events are not logged locally.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable Vianet KYC update prompt flag",
+      "description": "Makes the login user model report that no KYC update is required, suppressing the client KYC prompt. Server-side KYC enforcement is unchanged.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Disable WorkManager diagnostics receiver",
       "description": "Disables the exported WorkManager diagnostics receiver used for debug dumps.",
       "default": false,
@@ -3891,6 +4053,60 @@
       "options": []
     },
     {
+      "name": "Fake Vianet package order status for UI",
+      "description": "Makes IPTV and package-renew response status getters return \"0\" so the client UI shows the success branch. UI-only: it does not provision packages, IPTV, or billing state on the server.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Fallback to app after Vianet update cancel or failure",
+      "description": "Forces the cancelled and failed in-app update result paths to the normal app-completion handler instead of calling finishAffinity, so dismissing the update still enters the app.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Force 120 FPS profile",
       "description": "Enables the 120 FPS native profile toggle by default..",
       "default": false,
@@ -3937,6 +4153,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 29,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Harden Vianet WebView settings",
+      "description": "Disables scripted pop-up windows, universal file-URL access, and file access on the Vianet WebView while leaving JavaScript and DOM storage enabled.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -4215,6 +4458,33 @@
       "options": []
     },
     {
+      "name": "Ignore Vianet token-expired redirect",
+      "description": "Skips the LoginActivity launch in MainScreenActivity when the expired-token path runs. UI-only: server requests still require a valid session token.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Ignore mock location flag",
       "description": "Reports locations as not coming from a mock provider. This changes only the flag the app reads; the location request itself is untouched.",
       "default": false,
@@ -4350,6 +4620,33 @@
       "options": []
     },
     {
+      "name": "Redirect Vianet API base URL",
+      "description": "Rewrites the Retrofit base URL to http://10.0.2.2:8080/ so API requests target a local proxy host.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove Foodmandu advertising ID permissions",
       "description": "Removes Google advertising ID and ad services permissions from the manifest. Ads and telemetry endpoints are unaffected.",
       "default": false,
@@ -4431,6 +4728,87 @@
       "options": []
     },
     {
+      "name": "Remove Vianet Authorization header",
+      "description": "Skips adding the Authorization header in the bearer auth interceptor so authenticated requests are sent without a token.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Vianet ad services permissions",
+      "description": "Removes the ad-services advertising ID and attribution permissions from the manifest.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Remove Vianet platform header",
+      "description": "Skips adding the platform header in the request interceptor. The content-type header and request body are unchanged.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "Remove ad services permissions",
       "description": "Removes Google ad services attribution and ad ID permissions from the manifest.",
       "default": false,
@@ -4477,6 +4855,33 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Route Vianet deep-link targets to NotificationActivity",
+      "description": "Forces every non-empty target_page deep link to match the Notification route so Splash opens NotificationActivity instead of falling back to MainActivity.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
@@ -4720,6 +5125,141 @@
               "versionCodes": null,
               "isExperimental": true,
               "minSdk": 21,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Suppress Vianet FCM push notifications",
+      "description": "Skips the FCM message handler so incoming push messages are not turned into system notifications.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Suppress Vianet FCM token registration",
+      "description": "Skips the new-token callback so the Firebase messaging token is not sent to the app backend.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Suppress Vianet dashboard notices",
+      "description": "Replaces the six server-driven dashboard notice messages with an empty string when the adapter binds them. UI-only: server data is unchanged.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Suppress Vianet router restart dialog",
+      "description": "Returns from the default dashboard click path before the router-restart \"Attention\" dialog is built. Other click cases and server-side router controls are unchanged.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unexport Vianet NotificationActivity",
+      "description": "Sets NotificationActivity exported to false in the manifest so external apps cannot launch it with forged extras. In-app notification launches keep working.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.app.vianet",
+          "name": "Vianet",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "3.2.3",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 23,
               "description": null
             }
           ]
